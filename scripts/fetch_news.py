@@ -7,6 +7,7 @@ GitHub Actions가 30분마다 이 스크립트를 실행합니다(.github/workfl
 import json
 import re
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -61,10 +62,30 @@ def feed_url(q):
     return f'{BASE}/search?q={urllib.parse.quote(q + f" when:{DAYS}d")}&{TAIL}'
 
 
+RETRY_WAITS = (5, 15, 30)   # 구글이 잠시 막으면(429 등) 기다렸다 다시 시도하는 간격(초)
+
+
 def fetch(url):
     req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (news collector)'})
-    with urllib.request.urlopen(req, timeout=20) as r:
-        return r.read()
+    for wait in RETRY_WAITS + (None,):
+        try:
+            with urllib.request.urlopen(req, timeout=20) as r:
+                return r.read()
+        except urllib.error.HTTPError as e:
+            # 429(요청 과다)·5xx(서버 일시 오류)만 다시 시도, 나머지는 바로 실패
+            if wait is None or not (e.code == 429 or e.code >= 500):
+                raise
+            print('retry', e.code, f'{wait}s')
+            time.sleep(wait)
+
+
+def load_previous():
+    # 직전 news.json — 피드가 끝내 실패하면 그 피드의 기사를 여기서 이어 씁니다
+    try:
+        with open('news.json', encoding='utf-8') as f:
+            return json.load(f).get('items', [])
+    except Exception:
+        return []
 
 
 def clean_title(title, source):
@@ -77,12 +98,29 @@ def clean_title(title, source):
 def main():
     now = datetime.now(timezone.utc)
     cutoff = now - timedelta(days=DAYS)
+    previous = load_previous()
     seen, items = set(), []
     for region, category, q in FEEDS:
+        feed = q or ''
         try:
             root = ET.fromstring(fetch(feed_url(q)))
-        except Exception as e:  # 피드 하나가 실패해도 나머지는 계속
-            print('skip', q, e)
+        except Exception as e:  # 피드 하나가 실패해도 나머지는 계속, 그 피드는 직전 기사 유지
+            kept = 0
+            for old in previous:
+                if old.get('feed') != feed:
+                    continue
+                try:
+                    if datetime.fromisoformat(old['time']) < cutoff:
+                        continue
+                except Exception:
+                    continue
+                key = re.sub(r'[^0-9A-Za-z가-힣]', '', old.get('title', ''))[:40]
+                if not key or key in seen:
+                    continue
+                seen.add(key)
+                items.append(old)
+                kept += 1
+            print('skip', q, e, f'(keep {kept} previous)')
             continue
         count = 0
         for it in root.iter('item'):
@@ -108,6 +146,7 @@ def main():
                 'region': region,
                 'category': category,
                 'url': it.findtext('link', ''),
+                'feed': feed,   # 어느 검색어로 모았는지 (다음 수집 때 실패 대비용)
             })
             count += 1
         time.sleep(1)  # 서버에 부담 주지 않게 천천히
