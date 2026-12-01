@@ -101,12 +101,16 @@ def bigrams(title):
     return {t[i:i + 2] for i in range(len(t) - 1)}
 
 
-def is_similar(a, b, threshold=0.6):
+def is_similar(a, b, breaking=False):
     # 같은 사건을 매체마다 조금씩 다르게 쓴 제목 → 한 건으로 (두 글자 조각이 기준 이상 겹치면)
-    # 속보는 매체마다 표현이 많이 달라서 35%로 낮춤 (12/2 속보 99건으로 시험: 오탐 없음)
+    # - 일반 기사: 두 제목 전체 대비 60% 이상 겹침
+    # - 속보: 매체마다 수식어가 많이 달라서("투자의 귀재"/"오마하의 현인") 짧은 쪽 기준 40% 이상 겹침
+    #   (12/2 실시간 속보 99건으로 시험: 같은 사건만 합쳐지고 다른 사건이 합쳐진 경우 없음)
     if not a or not b:
         return False
-    return len(a & b) / len(a | b) >= threshold
+    if breaking:
+        return len(a & b) / min(len(a), len(b)) >= 0.4
+    return len(a & b) / len(a | b) >= 0.6
 
 
 def clean_title(title, source):
@@ -165,8 +169,8 @@ def main():
                 title = re.sub(r'^\s*[\[【(]\s*속보\s*[\]】)]\s*', '', title)  # 앞의 [속보] 표시는 떼고 분류로 보여줌
             key = re.sub(r'[^0-9A-Za-z가-힣]', '', title)[:40]
             g = bigrams(title)
-            th = 0.35 if category == '속보' else 0.6
-            if not title or key in seen or any(is_similar(g, x, th) for x in grams):
+            breaking = category == '속보' or '속보' in title  # 다른 피드의 [속보] 기사도 속보와 겹치면 빼기
+            if not title or key in seen or any(is_similar(g, x, breaking) for x in grams):
                 continue
             seen.add(key)
             grams.append(g)
