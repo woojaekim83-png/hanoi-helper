@@ -43,12 +43,19 @@ FEEDS = [
     ('krvn', '경제', '한국 베트남 협력 OR 교역 OR 투자'),
     ('krvn', '금융', '베트남 한국 은행 OR 신한베트남 OR 우리베트남'),
     ('krvn', '경제', '삼성 베트남 OR LG 베트남'),
+    # 실시간 속보 (최근 하루, 제목에 '속보'가 들어간 기사만)
+    ('kr', '속보', '속보'),
     # 한국 주요 뉴스
     ('kr', '시사', None),
     ('kr', '경제', '#BUSINESS'),
     ('kr', '사회', '#NATION'),
     ('kr', '금융', '원달러 환율 OR 기준금리 OR 코스피'),
 ]
+
+# 피드별 예외 설정: 기간(일)·최대 기사 수
+# - 주요뉴스(None)는 중요도 순이라 큰 뉴스가 16번째쯤에 있기도 해서 30건까지 봅니다
+FEED_DAYS = {'속보': 1}
+FEED_LIMIT = {None: 30, '속보': 12}
 
 BASE = 'https://news.google.com/rss'
 TAIL = 'hl=ko&gl=KR&ceid=KR:ko'
@@ -59,7 +66,8 @@ def feed_url(q):
         return f'{BASE}?{TAIL}'
     if q.startswith('#'):
         return f'{BASE}/headlines/section/topic/{q[1:]}?{TAIL}'
-    return f'{BASE}/search?q={urllib.parse.quote(q + f" when:{DAYS}d")}&{TAIL}'
+    days = FEED_DAYS.get(q, DAYS)
+    return f'{BASE}/search?q={urllib.parse.quote(q + f" when:{days}d")}&{TAIL}'
 
 
 RETRY_WAITS = (5, 15, 30)   # 구글이 잠시 막으면(429 등) 기다렸다 다시 시도하는 간격(초)
@@ -88,6 +96,19 @@ def load_previous():
         return []
 
 
+def bigrams(title):
+    t = re.sub(r'\[[^\]]*\]|[^0-9A-Za-z가-힣]', '', title)
+    return {t[i:i + 2] for i in range(len(t) - 1)}
+
+
+def is_similar(a, b, threshold=0.6):
+    # 같은 사건을 매체마다 조금씩 다르게 쓴 제목 → 한 건으로 (두 글자 조각이 기준 이상 겹치면)
+    # 속보는 매체마다 표현이 많이 달라서 35%로 낮춤 (12/2 속보 99건으로 시험: 오탐 없음)
+    if not a or not b:
+        return False
+    return len(a & b) / len(a | b) >= threshold
+
+
 def clean_title(title, source):
     # 구글 뉴스 제목 끝의 " - 언론사" 제거
     if source and title.endswith(' - ' + source):
@@ -99,9 +120,11 @@ def main():
     now = datetime.now(timezone.utc)
     cutoff = now - timedelta(days=DAYS)
     previous = load_previous()
-    seen, items = set(), []
+    seen, items, grams = set(), [], []
     for region, category, q in FEEDS:
         feed = q or ''
+        limit = FEED_LIMIT.get(q, PER_FEED)
+        feed_cutoff = now - timedelta(days=FEED_DAYS.get(q, DAYS))
         try:
             root = ET.fromstring(fetch(feed_url(q)))
         except Exception as e:  # 피드 하나가 실패해도 나머지는 계속, 그 피드는 직전 기사 유지
@@ -118,13 +141,14 @@ def main():
                 if not key or key in seen:
                     continue
                 seen.add(key)
+                grams.append(bigrams(old.get('title', '')))
                 items.append(old)
                 kept += 1
             print('skip', q, e, f'(keep {kept} previous)')
             continue
         count = 0
         for it in root.iter('item'):
-            if count >= PER_FEED:
+            if count >= limit:
                 break
             src_el = it.find('source')
             source = (src_el.text or '').strip() if src_el is not None else ''
@@ -133,12 +157,19 @@ def main():
                 pub = parsedate_to_datetime(it.findtext('pubDate', ''))
             except Exception:
                 continue
-            if pub < cutoff:
+            if pub < feed_cutoff:
                 continue
+            if category == '속보':
+                if '속보' not in title:
+                    continue
+                title = re.sub(r'^\s*[\[【(]\s*속보\s*[\]】)]\s*', '', title)  # 앞의 [속보] 표시는 떼고 분류로 보여줌
             key = re.sub(r'[^0-9A-Za-z가-힣]', '', title)[:40]
-            if not title or key in seen:
+            g = bigrams(title)
+            th = 0.35 if category == '속보' else 0.6
+            if not title or key in seen or any(is_similar(g, x, th) for x in grams):
                 continue
             seen.add(key)
+            grams.append(g)
             items.append({
                 'title': title,
                 'source': source,

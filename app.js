@@ -112,7 +112,7 @@ const REGIONS = [
 ];
 const REGION_NAME = { vn: '베트남', krvn: '한-베', kr: '한국' };
 // 중요도 순서 — '전체'에서는 이 순서대로 분류별 주요 뉴스를 먼저 보여줍니다
-const CATEGORIES = ['전체', '경제', '금융', '사회', '시사', '생활', '교민'];
+const CATEGORIES = ['전체', '속보', '경제', '금융', '사회', '시사', '생활', '교민'];
 const PER_GROUP = 4; // '전체' 화면에서 분류마다 보여줄 기사 수
 const newsState = { region: 'all', category: '전체', limit: 30 };
 let newsData = { updatedAt: '', items: [] };
@@ -165,11 +165,11 @@ function renderNews() {
   if (!items.length) { $('#news-list').innerHTML = '<div class="card empty">해당 조건의 뉴스가 없어요</div>'; return; }
 
   if (newsState.category === '전체') {
-    // 분류별로 묶어서 중요도 순서대로 (경제 → 금융 → 사회 → 시사 → 생활 → 교민)
+    // 분류별로 묶어서 중요도 순서대로 (속보 → 경제 → 금융 → 사회 → 시사 → 생활 → 교민)
     $('#news-list').innerHTML = CATEGORIES.slice(1).map((c) => {
       const g = items.filter((n) => n.category === c);
       if (!g.length) return '';
-      return `<section class="news-group">
+      return `<section class="news-group${c === '속보' ? ' breaking' : ''}">
         <div class="group-head"><h2>${c}</h2><button type="button" class="group-more" data-c="${c}">${g.length}건 모두 보기 ›</button></div>
         ${g.slice(0, PER_GROUP).map(card).join('')}
       </section>`;
