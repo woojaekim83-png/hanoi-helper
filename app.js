@@ -47,9 +47,9 @@ function applyAppName() {
 
 /* ───── 탭 전환 ───── */
 // 지금 보이는 탭 순서 (⚙️ 탭 설정에서 고른 대로 tabs-config.js가 바꿔 넣어요)
-const TABS = ['rate', 'bank', 'news', 'viet', 'life', 'quiz'];
+const TABS = ['today', 'rate', 'bank', 'news', 'viet', 'life', 'quiz'];
 function showTab(name) {
-  if (!TABS.includes(name)) name = TABS[0] || 'rate';
+  if (!TABS.includes(name)) name = TABS[0] || 'today';
   document.querySelectorAll('.tab').forEach((b) => b.setAttribute('aria-selected', b.dataset.tab === name));
   document.querySelectorAll('main > .panel').forEach((p) => (p.hidden = p.id !== 'panel-' + name));
   store.set('tab', name);
@@ -57,6 +57,7 @@ function showTab(name) {
   window.scrollTo(0, 0);
   if (name === 'viet' && typeof fitPhrases === 'function') fitPhrases(); // 화면에 보일 때 글자 크기 맞춤
   if (name === 'quiz' && typeof renderQuiz === 'function') renderQuiz(); // 날짜가 바뀌었으면 새 도전으로
+  if (name === 'today' && typeof renderTodayTab === 'function') renderTodayTab(); // 인사·시간대 문구 새로
 }
 // 탭 버튼은 설정에 따라 다시 그려지므로 탭 줄 전체에서 한 번에 받아요 (맛집처럼 링크인 탭은 그냥 이동)
 document.querySelector('.tabs').addEventListener('click', (e) => {
@@ -127,6 +128,7 @@ async function loadNews() {
     newsData = NEWS; // 못 불러오면 data.js의 기본 목록
   }
   renderNews();
+  document.dispatchEvent(new Event('newsloaded')); // '오늘' 탭의 속보 칸도 새로
 }
 function safeHttps(u) {
   try { const x = new URL(String(u || '')); return x.protocol === 'https:' ? x.href : ''; } catch { return ''; }
@@ -515,6 +517,7 @@ function renderWx(p) {
     air.title = `초미세먼지(PM2.5) ${Math.round(c.pm)}㎍/㎥`;
     air.hidden = false;
   }
+  document.dispatchEvent(new Event('wxupdated')); // '오늘' 탭의 날씨·할 일 칸도 새로
   return true;
 }
 // 앱을 열면 우리은행 전 지점 + 지도 도시들의 날씨를 한 번에 미리 받아 둠 → 지역을 바꾸면 즉시 표시

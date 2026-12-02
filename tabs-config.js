@@ -14,6 +14,7 @@
     let c = null;
     try { c = JSON.parse(store.get('tabs') || 'null'); } catch {}
     const order = (c && Array.isArray(c.order) ? c.order.filter((id) => byId[id]) : []);
+    if (order.length && !c.order.includes('today')) order.unshift('today'); // '오늘' 탭은 예전 설정에도 맨 앞에
     DEFAULT.forEach((id) => { if (!order.includes(id)) order.push(id); }); // 새로 생긴 탭은 맨 뒤에
     const hidden = (c && Array.isArray(c.hidden) ? c.hidden.filter((id) => byId[id]) : []);
     return { order, hidden };
