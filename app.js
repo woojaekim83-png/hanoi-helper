@@ -47,7 +47,7 @@ function applyAppName() {
 
 /* ───── 탭 전환 ───── */
 // 지금 보이는 탭 순서 (⚙️ 탭 설정에서 고른 대로 tabs-config.js가 바꿔 넣어요)
-const TABS = ['today', 'rate', 'bank', 'news', 'viet', 'life', 'quiz'];
+const TABS = ['today', 'rate', 'viet', 'news', 'bank', 'life', 'quiz'];
 function showTab(name) {
   if (!TABS.includes(name)) name = TABS[0] || 'today';
   document.querySelectorAll('.tab').forEach((b) => b.setAttribute('aria-selected', b.dataset.tab === name));

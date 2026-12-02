@@ -16,7 +16,7 @@
   let order = null;
   try { order = JSON.parse(localStorage.getItem('tabOrder') || 'null'); } catch {}
   if (!Array.isArray(order) || !order.some((t) => t.id === self)) {
-    order = ['today', 'rate', 'bank', 'news', 'viet', 'life', 'quiz'].map((id) => ({ id, href: '' })).concat({ id: self, href: '' });
+    order = ['today', 'rate', 'viet', 'news', 'bank', 'life', 'quiz'].map((id) => ({ id, href: '' })).concat({ id: self, href: '' });
   }
   const go = (dir) => {
     const i = order.findIndex((t) => t.id === self);
