@@ -17,7 +17,17 @@
     if (order.length && !c.order.includes('today')) order.unshift('today'); // '오늘' 탭은 예전 설정에도 맨 앞에
     DEFAULT.forEach((id) => { if (!order.includes(id)) order.push(id); }); // 새로 생긴 탭은 맨 뒤에
     const hidden = (c && Array.isArray(c.hidden) ? c.hidden.filter((id) => byId[id]) : []);
-    return { order, hidden };
+    // 기본 순서 변경(은행 ↔ 베트남어, ver 2): 저장된 순서가 예전 기본 순서 그대로면 새 기본으로 바꿔 줌
+    // (직접 순서를 바꾼 사람의 설정은 그대로 둠 · 한 번만 확인)
+    if (c && c.ver !== 2) {
+      const OLD = ['rate', 'bank', 'news', 'viet', 'life', 'quiz'];
+      if (order.filter((id) => OLD.includes(id)).join() === OLD.join()) {
+        const b = order.indexOf('bank'), v = order.indexOf('viet');
+        [order[b], order[v]] = [order[v], order[b]];
+      }
+      store.set('tabs', JSON.stringify({ order, hidden, ver: 2 }));
+    }
+    return { order, hidden, ver: 2 };
   }
   let cfg = load();
   const visible = () => cfg.order.filter((id) => !cfg.hidden.includes(id));
@@ -72,7 +82,7 @@
       box.querySelectorAll('[data-up]').forEach((b) => (b.onclick = () => move(+b.dataset.up, -1)));
       box.querySelectorAll('[data-down]').forEach((b) => (b.onclick = () => move(+b.dataset.down, 1)));
       box.querySelectorAll('input[data-id]').forEach((c) => (c.onchange = () => toggle(c.dataset.id, c.checked)));
-      box.querySelector('#tabset-reset').onclick = () => { cfg = { order: [...DEFAULT], hidden: [] }; apply(); };
+      box.querySelector('#tabset-reset').onclick = () => { cfg = { order: [...DEFAULT], hidden: [], ver: 2 }; apply(); };
       box.querySelector('#tabset-done').onclick = () => box.remove();
       first = false;
     };
