@@ -64,8 +64,6 @@ function ftToday(z, day) {
   const r = ftRand(day + '#' + z), pick = (a) => a[Math.floor(r() * a.length)];
   return { stars: 3 + Math.floor(r() * 3), msg: pick(FT_MSG), food: pick(FT_FOOD), phrase: pick(FT_PHRASE), num: 1 + Math.floor(r() * 9), color: pick(FT_COLOR) };
 }
-// 띠별 예시 출생 연도 (1950~2025, 설날 전 1~2월생은 앞 띠일 수 있어요)
-const ftYears = (i) => { const out = []; for (let y = 1952; y <= 2025; y++) if ((y - 4) % 12 === i) out.push(y); return out; };
 let ftPicking = false;
 
 function tdFortuneCard() {
@@ -73,10 +71,10 @@ function tdFortuneCard() {
   if (z < 0 || z > 11 || ftPicking) {
     return `<div class="card td-ft">
       <div class="td-head"><h2>🔮 오늘의 띠 운세</h2>${z >= 0 ? '<button type="button" class="td-more" data-ft-cancel>닫기</button>' : ''}</div>
-      <p class="ft-ask">내 띠를 골라 주세요 <small>베트남에선 토끼띠를 고양이띠, 양띠를 염소띠라고 불러요</small></p>
-      <div class="ft-grid">${ZODIAC.map(([e, n, g], i) => { const ys = ftYears(i); return `<button type="button" class="ft-pick${i === z ? ' on' : ''}" data-zd="${i}">
-        <span class="ft-emoji" aria-hidden="true">${e}</span><b>${g} ${n}</b><small>${ys.slice(-4, -1).map((y) => String(y).slice(2)).join('·')}년생</small></button>`; }).join('')}</div>
-      <p class="ft-note">1~2월생은 설날 전이면 앞 띠일 수 있어요 · 이 휴대폰에만 저장돼요</p>
+      <p class="ft-ask"><small>베트남에선 토끼띠를 고양이띠, 양띠를 염소띠라고 불러요</small></p>
+      <div class="ft-grid">${ZODIAC.map(([e, n, g], i) => `<button type="button" class="ft-pick${i === z ? ' on' : ''}" data-zd="${i}">
+        <span class="ft-emoji" aria-hidden="true">${e}</span><b>${g} ${n}</b></button>`).join('')}</div>
+      <p class="ft-note">고른 띠는 이 휴대폰에만 저장돼요</p>
     </div>`;
   }
   const [e, n, g, vi, alt] = ZODIAC[z], f = ftToday(z, tdDay());
