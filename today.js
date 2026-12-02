@@ -87,8 +87,8 @@ function tdRateCard() {
 function tdNewsCard() {
   const items = (typeof newsData !== 'undefined' && newsData.items) || [];
   if (!items.length) return '';
-  const br = items.filter((n) => n.category === '속보');
-  const list = (br.length ? br : items).slice(0, 3);
+  const br = items.filter((n) => n.category === '속보' && !isStaleBreaking(n)); // 최근 3시간 속보만
+  const list = (br.length ? br : items.filter((n) => n.category !== '속보')).slice(0, 3);
   const title = br.length ? '<span class="td-dot" aria-hidden="true"></span>지금 속보' : '📰 방금 들어온 뉴스';
   return `<div class="card td-news">
     <div class="td-head"><h2>${title}</h2><button type="button" class="td-more" data-go="news">뉴스 더 보기 ›</button></div>
@@ -157,7 +157,9 @@ function renderTodayTab() {
   const box = $('#panel-today');
   if (!box) return;
   const lunch = tdNow().getHours() >= 10 && tdNow().getHours() < 14;
-  box.innerHTML = tdHeroCard() + tdNewsCard() +
+  // 금융 브리핑(별도 웹앱)으로 가는 링크 — 아이폰은 사파리 창, 안드로이드는 설치돼 있으면 앱으로 열려요
+  const brief = `<a class="brief-link card" href="https://vn-finance-briefing.vnbrief-kr.workers.dev/" target="_blank" rel="noopener"><span class="brief-ic" aria-hidden="true">📈</span><span class="brief-txt"><b>베트남 금융 브리핑</b><small>경제·금융 뉴스를 한글로 요약해서 봐요</small></span><span class="brief-go" aria-hidden="true">↗</span></a>`;
+  box.innerHTML = tdHeroCard() + tdNewsCard() + brief +
     `<div class="td-grid">${tdRateCard()}${tdHolidayCard()}</div>` +
     tdQuizCard() + (typeof tdFortuneCard === 'function' ? tdFortuneCard() : '') + tdPhraseCard() +
     (lunch ? `<a class="card td-lunch" href="michelin.html" data-return="today"><span aria-hidden="true">🍽️</span><span><b>오늘 점심 뭐 먹지?</b><small>미쉐린 맛집 둘러보기</small></span><span class="td-go" aria-hidden="true">›</span></a>` : '');

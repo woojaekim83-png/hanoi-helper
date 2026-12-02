@@ -115,6 +115,9 @@ const REGION_NAME = { vn: '베트남', krvn: '한-베', kr: '한국' };
 // 중요도 순서 — '전체'에서는 이 순서대로 분류별 주요 뉴스를 먼저 보여줍니다
 const CATEGORIES = ['전체', '속보', '경제', '금융', '사회', '시사', '생활', '교민'];
 const PER_GROUP = 4; // '전체' 화면에서 분류마다 보여줄 기사 수
+// 속보는 최근 3시간 것만 (수집은 30분마다라 화면에서도 한 번 더 걸러요)
+const BREAKING_HOURS = 3;
+const isStaleBreaking = (n) => n.category === '속보' && !(Date.now() - new Date(n.time) <= BREAKING_HOURS * 3600000);
 const newsState = { region: 'all', category: '전체', limit: 30 };
 let newsData = { updatedAt: '', items: [] };
 
@@ -151,7 +154,7 @@ function renderNewsFilters() {
   ).join('');
 }
 function renderNews() {
-  const items = (newsData.items || []).filter((n) =>
+  const items = (newsData.items || []).filter((n) => !isStaleBreaking(n) &&
     (newsState.region === 'all' || n.region === newsState.region) &&
     (newsState.category === '전체' || n.category === newsState.category)
   );

@@ -54,7 +54,8 @@ FEEDS = [
 
 # 피드별 예외 설정: 기간(일)·최대 기사 수
 # - 주요뉴스(None)는 중요도 순이라 큰 뉴스가 16번째쯤에 있기도 해서 30건까지 봅니다
-FEED_DAYS = {'속보': 1}
+FEED_DAYS = {'속보': 1}   # 검색 기간 (구글 검색은 일 단위만 됨)
+FEED_HOURS = {'속보': 3}  # 실제로 남길 기간: 속보는 최근 3시간만
 FEED_LIMIT = {None: 30, '속보': 12}
 
 BASE = 'https://news.google.com/rss'
@@ -128,7 +129,7 @@ def main():
     for region, category, q in FEEDS:
         feed = q or ''
         limit = FEED_LIMIT.get(q, PER_FEED)
-        feed_cutoff = now - timedelta(days=FEED_DAYS.get(q, DAYS))
+        feed_cutoff = now - (timedelta(hours=FEED_HOURS[q]) if q in FEED_HOURS else timedelta(days=FEED_DAYS.get(q, DAYS)))
         try:
             root = ET.fromstring(fetch(feed_url(q)))
         except Exception as e:  # 피드 하나가 실패해도 나머지는 계속, 그 피드는 직전 기사 유지
@@ -137,7 +138,7 @@ def main():
                 if old.get('feed') != feed:
                     continue
                 try:
-                    if datetime.fromisoformat(old['time']) < cutoff:
+                    if datetime.fromisoformat(old['time']) < feed_cutoff:  # 직전 기사도 피드 기간 안의 것만
                         continue
                 except Exception:
                     continue
