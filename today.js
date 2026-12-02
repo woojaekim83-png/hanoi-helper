@@ -159,13 +159,13 @@ function renderTodayTab() {
   const lunch = tdNow().getHours() >= 10 && tdNow().getHours() < 14;
   box.innerHTML = tdHeroCard() + tdNewsCard() +
     `<div class="td-grid">${tdRateCard()}${tdHolidayCard()}</div>` +
-    tdQuizCard() + tdPhraseCard() +
+    tdQuizCard() + (typeof tdFortuneCard === 'function' ? tdFortuneCard() : '') + tdPhraseCard() +
     (lunch ? `<a class="card td-lunch" href="michelin.html" data-return="today"><span aria-hidden="true">🍽️</span><span><b>오늘 점심 뭐 먹지?</b><small>미쉐린 맛집 둘러보기</small></span><span class="td-go" aria-hidden="true">›</span></a>` : '');
 }
 $('#panel-today').addEventListener('click', (e) => {
   const go = e.target.closest('[data-go]');
   if (go) { showTab(go.dataset.go); return; }
-  const ph = e.target.closest('.td-phrase');
+  const ph = e.target.closest('.td-phrase, .ft-phrase'); // 오늘의 한마디 · 운세 행운 한마디
   if (!ph) return;
   ph.classList.add('speaking');
   const done = () => ph.classList.remove('speaking'), text = ph.dataset.vi;
