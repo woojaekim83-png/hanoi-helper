@@ -753,3 +753,26 @@ a.day:active { background: var(--accent-soft); }
 .brief-txt b { font-size: 15px; color: #0067ac; }
 .brief-txt small { font-size: 12.5px; color: var(--steel); }
 .brief-go { font-size: 18px; color: #0067ac; font-weight: 700; }
+
+/* ───── 비 오는 날 빗방울 (헤더) ───── */
+.hero > .rain { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.rain[hidden] { display: none; }
+.rain i {
+  position: absolute; top: -30px; width: 1.5px; border-radius: 1px;
+  background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,.95));
+  transform: rotate(12deg);
+  animation: raindrop linear infinite;
+}
+.hero.scene .rain i { background: linear-gradient(to bottom, rgba(23,50,74,0), rgba(23,50,74,.6)); }
+@keyframes raindrop {
+  to { transform: translate(-28px, 240px) rotate(12deg); }
+}
+.rain.storm::after { /* 뇌우: 가끔 번쩍 */
+  content: ''; position: absolute; inset: 0; background: #fff; opacity: 0;
+  animation: lightning 7s infinite;
+}
+@keyframes lightning {
+  0%, 90%, 94%, 100% { opacity: 0; }
+  91% { opacity: .55; } 92% { opacity: .1; } 93% { opacity: .4; }
+}
+@media (prefers-reduced-motion: reduce) { .rain { display: none !important; } }

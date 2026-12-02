@@ -513,6 +513,7 @@ function renderWx(p) {
   el.textContent = `${icon} ${p.region} ${Math.round(c.temp)}° ${text}`;
   el.title = `${p.region} 현재 ${Math.round(c.temp)}° ${text} · 주간 날씨 보기`;
   el.hidden = false;
+  setRain(c.code);
   if (c.pm != null) {
     const [, label, aicon, color] = airLevel(c.pm);
     const air = $('#today-air');
@@ -523,6 +524,42 @@ function renderWx(p) {
   document.dispatchEvent(new Event('wxupdated')); // '오늘' 탭의 날씨·할 일 칸도 새로
   return true;
 }
+/* ───── 비 오는 날: 헤더에 빗방울 내리기 ───── */
+// 날씨 코드: 51~57 이슬비(약하게), 61~67·80~82 비·소나기(보통), 95~99 뇌우(세게 + 번개)
+// 미리보기: 주소 끝에 ?rain=1(약) / 2(보통) / 3(뇌우) 를 붙이면 맑은 날에도 볼 수 있어요
+function rainLevel(code) {
+  const force = new URLSearchParams(location.search).get('rain');
+  if (force != null) return Math.max(0, Math.min(3, +force || 0));
+  if (code >= 95) return 3;
+  if ((code >= 61 && code <= 67) || (code >= 80 && code <= 82)) return 2;
+  if (code >= 51 && code <= 57) return 1;
+  return 0;
+}
+let rainShown = -1;
+function setRain(code) {
+  const box = $('#rain'); if (!box) return;
+  const lv = rainLevel(code);
+  if (lv === rainShown) return; // 같은 단계면 다시 그리지 않음
+  rainShown = lv;
+  box.innerHTML = '';
+  box.classList.toggle('storm', lv === 3);
+  box.hidden = lv === 0;
+  if (!lv) return;
+  const count = [0, 28, 60, 90][lv];
+  const frag = document.createDocumentFragment();
+  for (let i = 0; i < count; i++) {
+    const d = document.createElement('i');
+    const dur = (lv === 1 ? 1.1 : 0.7) + Math.random() * 0.4; // 이슬비는 느리게
+    d.style.left = (Math.random() * 110 - 5).toFixed(1) + '%';
+    d.style.height = (lv === 1 ? 10 : 14) + Math.random() * 10 + 'px';
+    d.style.opacity = (0.35 + Math.random() * 0.45).toFixed(2);
+    d.style.animationDuration = dur.toFixed(2) + 's';
+    d.style.animationDelay = (-Math.random() * dur).toFixed(2) + 's'; // 처음부터 화면 곳곳에 빗방울
+    frag.appendChild(d);
+  }
+  box.appendChild(frag);
+}
+
 // 앱을 열면 우리은행 전 지점 + 지도 도시들의 날씨를 한 번에 미리 받아 둠 → 지역을 바꾸면 즉시 표시
 async function prefetchWx() {
   await loadSiteWx();
