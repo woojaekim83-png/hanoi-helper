@@ -33,10 +33,10 @@
    }
   ]
  },
- "updatedAt": "12.08 03:52",
+ "updatedAt": "12.08 05:23",
  "rates": {
   "source": "우리은행 매매기준율",
-  "noticedAt": "2026.12.08 03:15",
+  "noticedAt": "2026.12.08 05:21",
   "items": [
    {
     "code": "USD",
@@ -59,24 +59,24 @@
     "flag": "🇪🇺",
     "name": "유로",
     "unit": 1,
-    "value": 1428.98,
-    "change": -3.1
+    "value": 1429.24,
+    "change": -2.84
    },
    {
     "code": "CNY",
     "flag": "🇨🇳",
     "name": "위안",
     "unit": 1,
-    "value": 197.09,
-    "change": -1.07
+    "value": 197.12,
+    "change": -1.04
    },
    {
     "code": "JPY",
     "flag": "🇯🇵",
     "name": "엔(100)",
     "unit": 100,
-    "value": 820.22,
-    "change": -2.52
+    "value": 819.97,
+    "change": -2.77
    }
   ]
  }
