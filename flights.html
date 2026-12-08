@@ -64,6 +64,7 @@
     .fl .logo { width: 20px; height: 20px; border-radius: 6px; display: grid; place-items: center; font-size: 10px; font-weight: 800; color: #fff; }
     .fl .route { margin-top: 4px; font-size: 15.5px; font-weight: 700; }
     .fl .route span { font-size: 12px; font-weight: 600; color: var(--steel); }
+    .fl .route .cty { font-style: normal; font-size: 11.5px; font-weight: 600; color: var(--steel); background: #f1f3f5; border-radius: 4px; padding: 1px 6px; vertical-align: 2px; }
     .fl .price { display: flex; align-items: baseline; gap: 6px; margin-top: 2px; }
     .fl .price b { font-size: 21px; letter-spacing: -.5px; }
     .fl .price small { font-size: 12.5px; color: var(--slate); }
@@ -152,6 +153,9 @@
       LAX: '로스앤젤레스', SFO: '샌프란시스코', EWR: '뉴욕(뉴어크)', CUN: '칸쿤', NLU: '멕시코시티(펠리페앙헬레스)', SDQ: '산토도밍고',
       GRU: '상파울루', AEP: '부에노스아이레스', BNE: '브리즈번', PER: '퍼스', AVV: '멜버른(애벌론)', AKL: '오클랜드', BOB: '보라보라',
       POM: '포트모르즈비', CPT: '케이프타운', WDH: '빈트후크', ZNZ: '잔지바르', MRU: '모리셔스' };
+
+    // 공항별 나라 (도착지 옆에 표시: 처음 보는 도시도 어느 나라인지 바로 알 수 있게, 2026-12-08)
+    const CC = {ICN:'한국',GMP:'한국',PUS:'한국',CJU:'한국',TAE:'한국',CJJ:'한국',HAN:'베트남',SGN:'베트남',DAD:'베트남',PQC:'베트남',CXR:'베트남',DLI:'베트남',VCS:'베트남',VDH:'베트남',HPH:'베트남',HUI:'베트남',VCA:'베트남',UIH:'베트남',VII:'베트남',VDO:'베트남',BMV:'베트남',BKK:'태국',DMK:'태국',HKT:'태국',CNX:'태국',URT:'태국',USM:'태국',UTP:'태국',TDX:'태국',SIN:'싱가포르',KUL:'말레이시아',PEN:'말레이시아',LGK:'말레이시아',JHB:'말레이시아',KBR:'말레이시아',MNL:'필리핀',CEB:'필리핀',CRK:'필리핀',MPH:'필리핀',PPS:'필리핀',TAC:'필리핀',TAG:'필리핀',DPS:'인도네시아',CGK:'인도네시아',VTE:'라오스',LPQ:'라오스',KOS:'캄보디아',KTI:'캄보디아',SAI:'캄보디아',RGN:'미얀마',MDL:'미얀마',HKG:'홍콩',MFM:'마카오',TPE:'대만',KHH:'대만',NRT:'일본',HND:'일본',KIX:'일본',FUK:'일본',OKA:'일본',CTS:'일본',PVG:'중국',PKX:'중국',CAN:'중국',SZX:'중국',SHA:'중국',PEK:'중국',CKG:'중국',CTU:'중국',TFU:'중국',CGQ:'중국',HRB:'중국',HAK:'중국',SYX:'중국',NNG:'중국',WUH:'중국',XIY:'중국',BLR:'인도',BOM:'인도',GOI:'인도',GOX:'인도',TRV:'인도',KTM:'네팔',MLE:'몰디브',CMB:'스리랑카',DXB:'아랍에미리트',SHJ:'아랍에미리트',DOH:'카타르',MCT:'오만',CAI:'이집트',IST:'튀르키예',SAW:'튀르키예',AYT:'튀르키예',TAS:'우즈베키스탄',ALA:'카자흐스탄',NQZ:'카자흐스탄',BSZ:'키르기스스탄',ASB:'투르크메니스탄',GYD:'아제르바이잔',EVN:'아르메니아',TBS:'조지아',BUS:'조지아',KUT:'조지아',SVO:'러시아',DME:'러시아',VKO:'러시아',LED:'러시아',VVO:'러시아',KHV:'러시아',UUS:'러시아',IKT:'러시아',HTA:'러시아',KJA:'러시아',OVB:'러시아',NJC:'러시아',TJM:'러시아',CEK:'러시아',UFA:'러시아',KZN:'러시아',REN:'러시아',VOG:'러시아',KRR:'러시아',MRV:'러시아',AER:'러시아',MSQ:'벨라루스',LHR:'영국',LTN:'영국',SEN:'영국',CDG:'프랑스',ORY:'프랑스',FRA:'독일',BER:'독일',AMS:'네덜란드',BCN:'스페인',BGY:'이탈리아',PRG:'체코',BUD:'헝가리',KTW:'폴란드',LJU:'슬로베니아',BEG:'세르비아',SJJ:'보스니아',SOF:'불가리아',TLL:'에스토니아',ARN:'스웨덴',OSL:'노르웨이',LAX:'미국',SFO:'미국',EWR:'미국',CUN:'멕시코',NLU:'멕시코',SDQ:'도미니카공화국',GRU:'브라질',AEP:'아르헨티나',SYD:'호주',MEL:'호주',BNE:'호주',PER:'호주',AVV:'호주',AKL:'뉴질랜드',BOB:'프랑스령 폴리네시아',POM:'파푸아뉴기니',CPT:'남아공',WDH:'나미비아',ZNZ:'탄자니아',MRU:'모리셔스'};
     const AL = { VJ: ['비엣젯', '#e03131'], VZ: ['타이 비엣젯', '#e03131'], VN: ['베트남항공', '#0b7285'], QH: ['뱀부항공', '#2f9e44'], VU: ['비엣트래블', '#1971c2'],
       '7C': ['제주항공', '#e8590c'], TW: ['티웨이', '#c2255c'], BX: ['에어부산', '#1971c2'], LJ: ['진에어', '#2b8a3e'], KE: ['대한항공', '#1c64d9'],
       OZ: ['아시아나', '#862e9c'], RS: ['에어서울', '#0ca678'], ZE: ['이스타항공', '#d6336c'], '9G': ['썬피닉스', '#f08c00'], FD: ['타이 에어아시아', '#e03131'],
@@ -201,7 +205,7 @@
         const nights = r.trip === 'rt' && r.return ? Math.round((dateOf(r.return) - dateOf(r.depart)) / 864e5) : 0;
         return `<div class="fl">
           <div class="air"><span class="logo" style="background:${color}">${r.airline}</span>${name} · ${r.transfers === 0 ? '직항' : r.transfers + '회 경유'}${r.duration ? ' · ' + hm(r.duration) : ''} ${n <= 7 ? `<span class="tag soon">${n === 0 ? '오늘' : n + '일 뒤'} 출발</span>` : ''}</div>
-          <div class="route">${CITY[r.from]} <span>${r.from}</span> → ${AP[r.to] || r.to} <span>${r.to}</span></div>
+          <div class="route">${CITY[r.from]} <span>${r.from}</span> → ${AP[r.to] || r.to}${CC[r.to] ? ` <em class="cty">${CC[r.to]}</em>` : ''} <span>${r.to}</span></div>
           <div class="price"><b>${krw(r.price)}</b><small>${usd(r.price)} ·${r.trip === 'ow' ? '편도' : '왕복'} 1명</small></div>
           <div class="when">📅 ${day(r.depart)} ${r.depart.slice(11, 16)}${r.trip === 'rt' && r.return ? ` ~ ${day(r.return)} · ${nights}박 ${nights + 1}일` : ' 출발'}</div>
           <div class="row"><span class="ago">${r.flight ? r.airline + r.flight + '편 · ' : ''}<a class="alt" href="${gf(r)}" target="_blank" rel="noopener">구글 항공편</a></span><a class="go" href="${avia(r)}" target="_blank" rel="noopener">예약 사이트에서 확인 ›</a></div>
