@@ -1,11 +1,12 @@
 // ⚙️ 탭 설정: 보일 탭과 순서를 사용자가 고르기 (네이버 웨일 가젯처럼)
 // 저장: 이 휴대폰에만 (localStorage 'tabs') — { order: [...], hidden: [...] }
-// 맛집·항공권 탭은 각각 미쉐린 페이지(michelin.html)·최저가 항공권 페이지(flights.html)로 이동하는 링크예요.
+// 맛집·항공권·골프 탭은 각각 미쉐린 페이지(michelin.html)·최저가 항공권 페이지(flights.html)·골프장 페이지(golf.html)로 이동하는 링크예요.
 (function () {
   const nav = document.querySelector('.tabs');
   const ALL = [...nav.querySelectorAll('.tab')].map((b) => ({ id: b.dataset.tab, html: b.innerHTML.trim() }));
   ALL.push({ id: 'food', html: '<span aria-hidden="true">🍽️</span> 맛집', href: 'michelin.html' });
   ALL.push({ id: 'flight', html: '<span aria-hidden="true">✈️</span> 항공권', href: 'flights.html' });
+  ALL.push({ id: 'golf', html: '<span aria-hidden="true">⛳</span> 골프', href: 'golf.html' });
   const byId = Object.fromEntries(ALL.map((t) => [t.id, t]));
   const DEFAULT = ALL.map((t) => t.id);
   const MIN = 2;

@@ -5,6 +5,9 @@
 .tabs .tab { font-size: 13px; padding-left: 0; padding-right: 0; text-align: center; text-decoration: none; color: var(--slate); }
 .tabs[data-count="7"] .tab { font-size: 12px; letter-spacing: -.4px; }
 .tabs[data-count="7"] .tab > span[aria-hidden] { font-size: 17px; }
+/* 탭 8개 이상(맛집·항공권·골프 포함): 글자를 줄여 옆 탭과 붙지 않게 */
+.tabs:is([data-count="8"], [data-count="9"], [data-count="10"], [data-count="11"], [data-count="12"]) .tab { font-size: 10.5px; letter-spacing: -.6px; }
+.tabs:is([data-count="8"], [data-count="9"], [data-count="10"], [data-count="11"], [data-count="12"]) .tab > span[aria-hidden] { font-size: 17px; }
 .tabs .tab-gear { display: grid; place-items: center; border-bottom-color: transparent !important; }
 .tabs .tab-gear:active svg { transform: rotate(60deg); transition: transform .3s; }
 
