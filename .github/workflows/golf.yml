@@ -1,0 +1,41 @@
+# 골프장 구글 별점·리뷰 수 수집 (Google Places API → golf-ratings.json)
+# 하루 1번(베트남 시간 04:20) 자동 실행. Actions 탭에서 "Run workflow"로 바로 실행할 수도 있어요.
+# 필요: GitHub Secrets에 GOOGLE_MAPS_KEY (없으면 건너뛰고 성공으로 끝나요)
+name: 골프장 별점 수집
+
+on:
+  schedule:
+    - cron: '20 21 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: news          # 다른 수집과 동시에 올리지 않도록 같은 그룹
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 구글 별점 받기
+        env:
+          GOOGLE_MAPS_KEY: ${{ secrets.GOOGLE_MAPS_KEY }}
+        run: python scripts/fetch_golf.py
+      - name: 바뀐 내용 올리기
+        run: |
+          git config user.name "news-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add golf-ratings.json
+          git diff --cached --quiet && echo "변경 없음" && exit 0
+          git commit -m "골프장 별점 갱신 $(TZ=Asia/Ho_Chi_Minh date '+%m/%d %H:%M')"
+          for i in 1 2 3; do
+            git pull --rebase -X theirs origin main && git push && exit 0
+            sleep 5
+          done
+          exit 1
