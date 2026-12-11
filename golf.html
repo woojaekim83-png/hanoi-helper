@@ -73,6 +73,11 @@
     .desc { margin: 10px 0 0; font-size: 13.5px; color: #3d3b36; }
     .note { margin: 6px 0 0; font-size: 12.5px; color: var(--slate); }
     .note::before { content: '💡 '; }
+    .rv { margin: 10px 0 0; padding: 10px 12px; background: var(--surface, #f6f5f4); border-radius: 8px; }
+    .rv b { display: block; font-size: 12.5px; font-weight: 600; color: #3d3b36; margin-bottom: 4px; }
+    .rv b small { font-weight: 500; color: var(--slate); margin-left: 4px; }
+    .rv ul { margin: 0; padding-left: 18px; font-size: 13px; color: #3d3b36; }
+    .rv li { margin: 2px 0; }
     .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 12px; }
     .btns a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; min-height: 44px; line-height: 1.2; padding: 4px; border-radius: 8px; font: 600 13.5px var(--font); text-decoration: none; }
     .btn-map { border: 1px solid var(--hairline); color: var(--ink); background: #fff; }
@@ -222,6 +227,7 @@
       const byRate = (a, b) => ((rate(b) || {}).rating || 0) - ((rate(a) || {}).rating || 0) || a.km - b.km;
       rows = rows.slice().sort(sort === 'cheap' ? (a, b) => a.p - b.p || a.km - b.km : sort === 'rate' ? byRate : (a, b) => a.km - b.km);
       $('#list-title').textContent = `⛳ ${CITY[city].name} 골프장 ${rows.length}곳`;
+      const RS = { ko: '한국인 후기 위주', mix: '한국인·해외 골퍼 후기', en: '해외 골퍼 후기 (한국어 후기가 적어요)' };
       $('#list').innerHTML = rows.length ? rows.map((c) => `
         <article class="course">
           <div class="c-head">
@@ -236,6 +242,7 @@
           ${rate(c) ? `<div class="rating"><span class="st" aria-hidden="true">${stars(rate(c).rating)}</span><b>${Number(rate(c).rating).toFixed(1)}</b><span>리뷰 ${Number(rate(c).count).toLocaleString('ko-KR')}개 · Google</span></div>` : ''}
           <div class="price"><span>평일 18홀 <span class="won">${won(c.p)}</span></span><span>${TIER[c.p]}</span></div>
           <p class="desc">${esc(c.desc)}</p>
+          ${c.rv ? `<div class="rv"><b>🗣️ 골퍼들이 자주 하는 말<small>${RS[c.rs] || ''}</small></b><ul>${c.rv.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div>` : ''}
           ${c.note ? `<p class="note">${esc(c.note)}</p>` : ''}
           <div class="btns">
             <a class="btn-map" href="${mapUrl(c)}" target="_blank" rel="noopener">🗺️ 지도·리뷰 <small>별점·사진</small></a>
