@@ -69,7 +69,9 @@
     .price { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; padding: 8px 10px; border-radius: 10px; background: #fff9db; font-size: 13px; }
     .price .won { color: var(--gold); font-weight: 700; letter-spacing: 1px; }
     .price .won i { font-style: normal; color: #e9dfb8; }
-    .price span:last-child { color: #7a5200; font-weight: 600; }
+    .price .pp { display: flex; flex-direction: column; gap: 2px; color: #5c4400; }
+    .price .pp b { color: #3d2e00; font-weight: 700; }
+    .price .pp small { margin-left: 4px; font-size: 11px; color: #9a7b2c; border: 1px solid #e9dfb8; border-radius: 4px; padding: 0 4px; }
     .desc { margin: 10px 0 0; font-size: 13.5px; color: #3d3b36; }
     .note { margin: 6px 0 0; font-size: 12.5px; color: var(--slate); }
     .note::before { content: '💡 '; }
@@ -138,7 +140,7 @@
     <section class="card">
       <h2>💰 가격대 보는 법</h2>
       <div class="tiers" id="tiers"></div>
-      <p class="note" style="margin-top:10px">18홀 1인 평일 기준 대략적인 그린피예요. 주말·공휴일은 30~50% 비싸고, 오후·야간 티타임은 싸요. 정확한 요금은 예약할 때 꼭 확인하세요.</p>
+      <p class="note" style="margin-top:10px">카드의 주중·주말 가격은 <b>18홀 1인, 그린피+캐디피+카트비(2인 1대) 포함</b> 기준이에요. 2026년 8~12월 예약 사이트 가격을 모은 대략적인 값이고, 캐디 팁(30만~50만 동)은 따로예요. <b>추정</b>이라고 붙은 주말 가격은 주중 가격에 보통의 주말 할증을 붙여 계산한 값이에요. 오후·야간 티타임은 더 싸고, 정확한 요금은 예약할 때 꼭 확인하세요.</p>
     </section>
 
     <section class="card">
@@ -180,6 +182,7 @@
       d: { name: '다낭', lat: 16.05, lon: 108.22 },
       r: { name: '휴양지', lat: 12.24, lon: 109.19 }, // 나트랑·푸꾸옥·달랏·판티엣
     };
+    const vnd = (r) => (r[0] === r[1] ? '약 ' + r[0] : r[0] + '~' + r[1]) + '만 동';
     const TIER = { 1: '약 200만 동 이하', 2: '200만~300만 동', 3: '300만~450만 동', 4: '450만 동 이상' };
     const $ = (s) => document.querySelector(s);
     const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -225,7 +228,7 @@
       let rows = all.filter((c) => c.c === city);
       if (sort === 'night') rows = rows.filter((c) => c.tags.includes('야간 라운드'));
       const byRate = (a, b) => ((rate(b) || {}).rating || 0) - ((rate(a) || {}).rating || 0) || a.km - b.km;
-      rows = rows.slice().sort(sort === 'cheap' ? (a, b) => a.p - b.p || a.km - b.km : sort === 'rate' ? byRate : (a, b) => a.km - b.km);
+      rows = rows.slice().sort(sort === 'cheap' ? (a, b) => a.pw[0] - b.pw[0] || a.km - b.km : sort === 'rate' ? byRate : (a, b) => a.km - b.km);
       $('#list-title').textContent = `⛳ ${CITY[city].name} 골프장 ${rows.length}곳`;
       const RS = { ko: '한국인 후기 위주', mix: '한국인·해외 골퍼 후기', en: '해외 골퍼 후기 (한국어 후기가 적어요)' };
       $('#list').innerHTML = rows.length ? rows.map((c) => `
@@ -240,7 +243,7 @@
             </div>
           </div>
           ${rate(c) ? `<div class="rating"><span class="st" aria-hidden="true">${stars(rate(c).rating)}</span><b>${Number(rate(c).rating).toFixed(1)}</b><span>리뷰 ${Number(rate(c).count).toLocaleString('ko-KR')}개 · Google</span></div>` : ''}
-          <div class="price"><span>평일 18홀 <span class="won">${won(c.p)}</span></span><span>${TIER[c.p]}</span></div>
+          <div class="price"><span class="pp"><span>주중 <b>${vnd(c.pw)}</b></span><span>주말 <b>${vnd(c.pe)}</b>${c.pex ? '<small>추정</small>' : ''}</span></span><span class="won">${won(c.p)}</span></div>
           <p class="desc">${esc(c.desc)}</p>
           ${c.rv ? `<div class="rv"><b>🗣️ 골퍼들이 자주 하는 말<small>${RS[c.rs] || ''}</small></b><ul>${c.rv.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div>` : ''}
           ${c.note ? `<p class="note">${esc(c.note)}</p>` : ''}
