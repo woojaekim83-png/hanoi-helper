@@ -33,10 +33,10 @@
    }
   ]
  },
- "updatedAt": "12.18 01:32",
+ "updatedAt": "12.18 02:02",
  "rates": {
   "source": "우리은행 매매기준율",
-  "noticedAt": "2026.12.18 01:24",
+  "noticedAt": "2026.12.18 01:50",
   "items": [
    {
     "code": "USD",
@@ -51,8 +51,8 @@
     "flag": "🇻🇳",
     "name": "동(100)",
     "unit": 100,
-    "value": 5.17,
-    "change": -0.02
+    "value": 5.18,
+    "change": -0.01
    },
    {
     "code": "EUR",
