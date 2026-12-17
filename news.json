@@ -1,6 +1,42 @@
 {
- "updatedAt": "2026.12.17 12:01 (KST)",
+ "updatedAt": "2026.12.17 12:31 (KST)",
  "items": [
+  {
+   "title": "작년 건설업 매출 49조원 급감…외환위기 이후 최대 감소율",
+   "source": "한국무역협회-KITA.NET",
+   "time": "2026-12-17T12:17+09:00",
+   "region": "kr",
+   "category": "경제",
+   "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQR3hDMHlNVHZ1OXF2RVFBclZZbWRCQUJsanFQQzlIcEx4QTgyU2xtY2hnQUtzNmRsSUw4dnBfV2pVeVBqSmJ1U0F6VHFJUTA3R0NvclRUVDJHRmZ1eXpVN21TbkVwTnU5dFJmbjZiaEpDUTZ2OGR1VzNHcEN1SGc0d1k1WXZ0Rk9JNElfT1gzSmdFd21EQ050Vm9iVlZFVUZ4TXZKU0lnNDlrU2tBQTljVmttOWFWZXduQlVPbXY0WmI5N2NqNzFyb3FTRUJJcDB3MlM2dWRn?oc=5",
+   "feed": "#BUSINESS"
+  },
+  {
+   "title": "한국은행 노조, 파업 찬반 투표…지방 이전 반발",
+   "source": "KBS 뉴스",
+   "time": "2026-12-17T12:10+09:00",
+   "region": "krvn",
+   "category": "금융",
+   "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE53Q1lCdFhIVUhoTFlndzNZTy1aclZsa2ZPRmx1a3k0cWZRU08xX3Z3eFNQcEtReXlqNlcwci1TRGZ1NDR2cVF5Q0UxTVpHUHU5N3AxcjVuRm1nYWw4VUxLakxhY1pVZw?oc=5",
+   "feed": "베트남 한국 은행 OR 신한베트남 OR 우리베트남"
+  },
+  {
+   "title": "현대차그룹, 부사장·전무 52명 승진 인사…안정적 경영 기조 '방점'",
+   "source": "연합인포맥스",
+   "time": "2026-12-17T12:06+09:00",
+   "region": "kr",
+   "category": "시사",
+   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1CQndWSklkT1ROSlJmQ3JQVHhUeEVRUDd5b1BQc3hkWXVDQUhIZTVYb0o1RVZuWkFrcjZKMWJ6YlhtWDNsU3lFNk50cEh5dGVyVmVEaWVsbWl1V1VIODNTZkpsSWRhcTMxRHNRVmxnMEk?oc=5",
+   "feed": ""
+  },
+  {
+   "title": "한준호 “시급한 과제 100일 내 해결⋯성과는 직원들이, 책임은 제가 짊어질 것”",
+   "source": "강원일보",
+   "time": "2026-12-17T12:05+09:00",
+   "region": "kr",
+   "category": "속보",
+   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1SVjZCX0JVdUNicjUtTWIzeUFwczdnWXVRdGJFSWNBYVk1dTUwZGhHS2JKSzVZQzFQdnBZbmJVcW90a0VmTEtuWkN3TjhENFFCdmFybk4tZWxrejg?oc=5",
+   "feed": "속보"
+  },
   {
    "title": "GLN, 베트남·몽골 외국인 QR결제 개시…6개국으로 서비스 확대",
    "source": "아이티비즈",
@@ -9,6 +45,15 @@
    "category": "금융",
    "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5WNi1vNkZnR25ubVBkc1Q0NGRWbkpmS0Z3Wlk3UkxtdlNJbjhROWNxQkNNSzdzdXRTNjlrMi1zcFh5SndVeVZJNjRhREptZTFFNG9TMXl0VUljamlVU3RKRDVXUWJlZ1E?oc=5",
    "feed": "베트남 한국 은행 OR 신한베트남 OR 우리베트남"
+  },
+  {
+   "title": "대법관회의 종료…금명간 대법원장 대행 권한 범위 결정",
+   "source": "연합뉴스 한민족센터",
+   "time": "2026-12-17T11:55+09:00",
+   "region": "kr",
+   "category": "속보",
+   "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9JTTYwY3lmT3lMMzhHMDdjQXFfU0pnZ09BbjN2M0M4LW5mRGh6S1hubmNZNWNGM3FXREM5ZTBpcXB3Z3N1bnpfRUVWem9lV1gyY0J2eGxoQ1V2X0ZLb280SVQydE5sWjVxdEd1REVEc1g0TFZG?oc=5",
+   "feed": "속보"
   },
   {
    "title": "외환 시장, 오늘(12월 17일) USD/VND 환율: 미국 달러가 21개월 만에 최고치를 경신했습니다.",
@@ -29,13 +74,22 @@
    "feed": "베트남 한국 은행 OR 신한베트남 OR 우리베트남"
   },
   {
-   "title": "‘尹 체포 방해’ 나경원·김기현 등 국힘 의원 4명 첫 재판",
-   "source": "KBS 뉴스",
-   "time": "2026-12-17T11:42+09:00",
+   "title": "국내 최대 광학망원경에 별빛 보정 기술 도입…\"3·10배 선명\"",
+   "source": "DongA Science",
+   "time": "2026-12-17T11:45+09:00",
    "region": "kr",
    "category": "시사",
-   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE11bE1BMFpmd09xanp4SXFTMXk0ZmVHMU9pZlAxb2NjLUFIQkF0WmsyV2Rwb1lGeEtGRUZPWUU3Ni10RldyUXBkelhwbzVadC1DTHg0dXZfb3VtZW8?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5rendfczd3QUJMZXhqSUVETXdHemIzUW5oMWNtWTg0elgzbXl0MGNJYk9BeXFZTjBQX3pPZ0ZrZ0lYNzZ4Zjl4WkhNVlU5VW9id3ZTYQ?oc=5",
    "feed": ""
+  },
+  {
+   "title": "법원장 이어 부장판사도 사의 표명…‘조희대 탄핵’ 여파",
+   "source": "채널A",
+   "time": "2026-12-17T11:42+09:00",
+   "region": "kr",
+   "category": "속보",
+   "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9lNUYtYWdaZkxNazU4amxnanhoVHllUEMwLUtyWnRnazZMZGtkVGQ4LTVlUUliR0NKaG4tLWhhakw1Y01kQTRPUW1lcXh3OXgzbUNOUWppTmgtb2FJMmfSAWNBVV95cUxPQUpyMFp6cTg1OEhlS2prbXpfVklzdWtENFhfYWdrSElaZTQ0bnRST3B3TEJweUpRdzNISnhiWkh1S3FTUTZjaHIwOVZwZ0E1U2FxTDFuYTI2ODdqYWktQjlMeXc?oc=5",
+   "feed": "속보"
   },
   {
    "title": "HK이노엔, 케이캡 기술수출 잇단 낭보…글로벌 영토 확장",
@@ -47,6 +101,24 @@
    "feed": "#BUSINESS"
   },
   {
+   "title": "‘尹 체포 방해’ 나경원·김기현 등 국힘 의원 4명 첫 재판",
+   "source": "KBS 뉴스",
+   "time": "2026-12-17T11:42+09:00",
+   "region": "kr",
+   "category": "사회",
+   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE11bE1BMFpmd09xanp4SXFTMXk0ZmVHMU9pZlAxb2NjLUFIQkF0WmsyV2Rwb1lGeEtGRUZPWUU3Ni10RldyUXBkelhwbzVadC1DTHg0dXZfb3VtZW8?oc=5",
+   "feed": "#NATION"
+  },
+  {
+   "title": "'국민의힘 보이콧'에 합참의장 청문회 차질‥진성준 \"매우 유감\"",
+   "source": "MBC 뉴스",
+   "time": "2026-12-17T11:42+09:00",
+   "region": "kr",
+   "category": "사회",
+   "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE54UlNUcTRrSDBlZm1tYmRJOTh2NDUyOVRkWEdRMVFBZTcteEIwMl8xSTBNVTlueDZrVDNQeEFFWktxOTRvdlB2QXFBa3hxLXVxY3ZPd3hqM3hmMXVSd0VHTlVWSTA1cWdqWTJRb19pbmNqNC1kcGdiUVNB0gF6QVVfeXFMTlVBVm93d1VvZXJ5WXBmalpLQlVDZW9peFlSNHN1Z2luRGZUTDdjTmVqeERIbmxyczJ0M2VWaHd6OVRtWEJPX2lXT2Jqek96dmF5SHA1YnRWcGpfRVdSZkdLdk1qRFRfVFRVa3hkWkZqa1FUVFdSb3JROFE?oc=5",
+   "feed": "#NATION"
+  },
+  {
    "title": "하나은행 GLN, 베트남·몽골 QR결제 뚫었다…방한 관광객 결제 편의 확대",
    "source": "이로운넷",
    "time": "2026-12-17T11:40+09:00",
@@ -56,13 +128,31 @@
    "feed": "베트남 금융 OR 은행 OR 중앙은행"
   },
   {
-   "title": "설악산 직원들은 죄송하다는데…보는 사람​들은 울컥? [잇슈#태그]",
-   "source": "KBS 뉴스",
-   "time": "2026-12-17T11:39+09:00",
+   "title": "[속보] '욕설 파문' GC녹십자MS 김연근 대표이사 해임",
+   "source": "YTN",
+   "time": "2026-12-17T11:40+09:00",
+   "region": "kr",
+   "category": "경제",
+   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5DbHFSTE9CRE01QkNUNWVSdUxpeWJfbUJVWGpuUDl6emRZb1E1YlMzdUNFb1BmeF9QZk5ucUhEb29EcDNleHF2YXIzdUlVZVdRTl92bXRiR1lMaTZrMk5PdGthakpQTjZTQlFTbUZTTQ?oc=5",
+   "feed": "#BUSINESS"
+  },
+  {
+   "title": "박상용, 조작기소 특검법 헌법소원‥\"살아있는 권력 위한 수사\"",
+   "source": "MBC 뉴스",
+   "time": "2026-12-17T11:29+09:00",
    "region": "kr",
    "category": "사회",
-   "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFAzTGNUM1VSRGhRdldjOUJqN0MxTjRnWW9iUktjeUdJRmFZdWVRYlpvZlExQXVScDhyZHhoZnZWaGpISmpFdTFnQ25PTFZlR0RTSm02THlJQTNrVGQ2S3M3Z202OW1fQQ?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE90ZUJSckhsMjN3dGFWRXk4SUtpQkhQeVRCSzg2MkdNSkd6MHBZUGdlbVVBZk0xdllDc3ByRTJ3bTRBOThfTktPeWJSSTRvdHJQTHZyYm1GdUxPOGV6TEl3RC1xd1hkY09MaHRJVmdObzJ5WHB3dnFfVdIBeEFVX3lxTFBQRHVoMk5qUE9ZUWNWdzZyTDZ2aHVJdjJZSWdSdGplT2JwdlJ6a2dsYXFxR1VHd0lKNjBMU2RpT081S0lyMENCdjU4N2JKZTBqRnFjcld3ODNDbmNGNXIzNDlnOXJsR1dkdi1MWVBmSk5keGQ5Ul8tTw?oc=5",
    "feed": "#NATION"
+  },
+  {
+   "title": "\"병역 혜택 없어도 金 따고 싶었다\" 일본 무너뜨린 이현중...美 무대서도 펄펄→감독까지 반했다 \"NBA 최상위권 슈팅 능력\"",
+   "source": "머니투데이",
+   "time": "2026-12-17T11:25+09:00",
+   "region": "kr",
+   "category": "시사",
+   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9oQk1HZTM5TWpyTEQwZ3A4QkJ2N2lTT2QtXzlGbGZleFo5dGRNUm1ScUNGRXRONVNSOTRldVN0NzNoRzBGeXBwR2JMVFUtdjMzT1BPU2pUdmdvNDlCNmJJeU9tQzQyUVctVlHSAW9BVV95cUxPNE9VdTJPcWFpanlwYTlMdi1ydUtpeXlwQ2tZeWt6ZnJyOE5QVmdyY0cwVmRsRXYzX2FMd29nMS1Wam41VndmQy14MkpkeXpnN0Fvck16YXNjMk9RNHhCQXhiaTM2Si1jc2h2bVFXWjQ?oc=5",
+   "feed": ""
   },
   {
    "title": "여자배구 보수 총액 27억 원으로 감액",
@@ -83,12 +173,12 @@
    "feed": "하노이 교통 OR 지하철 OR 오토바이"
   },
   {
-   "title": "김민석, 정청래 겨냥 “조희대 탄핵은 분위기 형성 차원 아니다”",
-   "source": "한겨레",
-   "time": "2026-12-17T11:20+09:00",
+   "title": "광주지법 부장판사, 대법원장 탄핵소추에 사의 표명",
+   "source": "연합뉴스TV",
+   "time": "2026-12-17T11:18+09:00",
    "region": "kr",
    "category": "시사",
-   "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE13dnZ1Y2dhTzZGbk9IdDdRVFA5TF80MUNMQnFqQUdlcFJSWmxITHliUEJkR05UYWNTQkp0bTN0bmtRd2hfd3V0czd2M2JjUEFtWUt4S2NRMHRkaU5ibE1sUEEzYXFyVW5HSGJXTTVzeHdJX1U4?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1LcHNPQk1BN0x3bEpvVmxOWmthOWRUNmhmNEhCVjhPZzJXVHpRVjJ5YjVnb0pobHpQQkxhTi03Q09GRXJMUk4zVG01Z0hyYUkxclVMMWdQbzU0eDFkYTB2ZDA5U2JSSEE?oc=5",
    "feed": ""
   },
   {
@@ -101,15 +191,6 @@
    "feed": "속보"
   },
   {
-   "title": "한국, 'AI 빌더' 밀집도 세계 12위…아태 AI 창업 부상",
-   "source": "연합뉴스",
-   "time": "2026-12-17T11:13+09:00",
-   "region": "vn",
-   "category": "생활",
-   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE80bGtzeGV1ZHVrMWF3RW5hT05oTC1DNF9xU1lIcEthbkZ3WWJUTElILUNpUkdiN0hwRjdKSzRrNlBubGdNdEhiMVpta2kzWlBmX3N1MGRVd194S0nSAWBBVV95cUxQbnk3Z01Denk4N1N4N3E3UzY3MlpnUWw3ZUxzUm1ONkhmRTU2Z01Oa2tVWldXUTdCRXZsSEpqV25NMUNwTUNJbGI1a2lUS09uR21fN1JQYnBERWhxSnJLdWU?oc=5",
-   "feed": "베트남 비자 OR 거주증 OR 출입국"
-  },
-  {
    "title": "한국 은행 대출 연체율 0.65%…10월 기준 10년 만에 최고",
    "source": "씬짜오베트남",
    "time": "2026-12-17T11:13+09:00",
@@ -117,6 +198,15 @@
    "category": "금융",
    "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE1hM2JIN08xdHo0Rl9wcGxXdUh5MjM2SDUwNFA2VXIxUHNyeDNqdGxKbzE0SElnNG9CaEoxQVA1X3Y1cm9pZ3hGaA?oc=5",
    "feed": "베트남 한국 은행 OR 신한베트남 OR 우리베트남"
+  },
+  {
+   "title": "전광훈 ‘선거법 위반’ 1심 징역 6개월에 집행유예…“항소할 것”",
+   "source": "KBS 뉴스",
+   "time": "2026-12-17T11:13+09:00",
+   "region": "kr",
+   "category": "시사",
+   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBzWDhsRzdmaThkdVRCNWNER0xMajdieU45NnpBemJDYmU2NFJwZUoyUFlSZXRFcmR3WjdZXy1pNXNxMXVDVkk3SVRsLTNyLXB2aHJtWVFNSHVUVlU?oc=5",
+   "feed": ""
   },
   {
    "title": "올해 외국인 2,160만 명 돌파… 베트남 방문객이 알아야 할 비자·전자비자·체류 규정 총정리",
@@ -144,15 +234,6 @@
    "category": "경제",
    "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE8zTzVXMzg3MzBDbW5ZaC1ZT2FFR2doVzhRTnJ5SnI3MXZPcnZRVVVDTENaSUV4MUNEcXBOZ1YxNGY1U202OTBUYg?oc=5",
    "feed": "베트남 부동산"
-  },
-  {
-   "title": "조희대 탄핵 후 첫 대법관 정기회의 열려…천대엽 권한대행, 권한행사 어디까지",
-   "source": "경향신문",
-   "time": "2026-12-17T11:10+09:00",
-   "region": "kr",
-   "category": "시사",
-   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5JUTI0UGtpdUdYZ1U5aG5SblNFRGpZRFBLYlFtazBpbGtFRkxXS1Azd281ZVFxTlB6cGRTRGlKdjNxYi02SmV5UU8tWUppeHVyXy1SaWJESmxUUdIBX0FVX3lxTFBRVUdtb1E3R2ktU3NxOGlNdlE4RkVRbzVvT1Nmbi1XYWxsSnBDelB5T1Zkb1I5MVpMY2tPX0ZGQkNRLU1vaUxlZE52YlUwcUl0R0JZcWkxRlNiTmZrM3VJ?oc=5",
-   "feed": ""
   },
   {
    "title": "베트남 부동산 비수기에도 '실수요 중저가 아파트' 선방… 상가주택·토지·고급 아파트는 하락 압력",
@@ -191,40 +272,31 @@
    "feed": "한국 베트남 협력 OR 교역 OR 투자"
   },
   {
-   "title": "박지원, 소추단에 쓴소리‥\"외신에 화내는 모습 바람직하지 않아\"",
-   "source": "MBC 뉴스",
-   "time": "2026-12-17T10:57+09:00",
+   "title": "'면직' 박상용 전 검사, 조작기소 특검법 헌법소원",
+   "source": "YTN",
+   "time": "2026-12-17T10:56+09:00",
    "region": "kr",
    "category": "시사",
-   "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE82VnVlUnpKT3FoQkhQTTVjdE9md2pvTEQ2bXhoQlQteUtlWmVxb3hDdkdHaWxlRWpZOVRoaTZHN3lUUTZ5Q0xBa2pySl95WjkzUzNmdHc2ZnhzelZCR2tndl9GVXMweGJoRnJ6QlBDbjVUX1ZuSFNNV0ZR0gF6QVVfeXFMTXNhQ1ZEdHV4M0c5UmpyLVFrS1ZvZmpic2dnMEI1UGg5Sk9MNHA0ZVBWQi1vNnBJWHlvYlVMSFNkNl8xbXgzSkRkQnVZdmR4cGRqQi15dkt2MXVVemkyRm9GVVdiN1E0REdTV0JLZUd6OUxuTFA3ZWNQUEE?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9fQmk1UHBSUzAycXV6SjdwM01XVkVYTXlERHBlQUNqVkxEbFdsQzk2dHgzVTNXYUU3YWh2X1VOc2IwSFJNN2dMWTNndnJmUFppeFZyRkpFc08tWF82Unc?oc=5",
+   "feed": ""
+  },
+  {
+   "title": "‘시국선언문 복붙 발언’ 하루 만에 “사과”…탄핵 역풍에 몸낮춘 민주",
+   "source": "한겨레",
+   "time": "2026-12-17T10:55+09:00",
+   "region": "kr",
+   "category": "시사",
+   "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1YZ1dtNmJSTG9ucXMwSkdUNF9VSGlObEJZZW5jNnBKQTlnQU5vdDl2SlF1THNRbjRuRUpzYzBMekdRXzVmaHp5N0RGR3l3Z0I5TEt1NlJiNmRjWW1ib3VUV2s2a3YwRUt4aEliUVZFVXh6bHRk?oc=5",
    "feed": ""
   },
   {
    "title": "하나은행 GLN, 베트남·몽골 관광객 QR결제 지원…국내 150만 가맹점서 이용",
    "source": "Queen 이코노미퀸",
    "time": "2026-12-17T10:52+09:00",
-   "region": "krvn",
+   "region": "vn",
    "category": "금융",
    "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9VZDk5cm40UDh1eklqZnFvS0gzMm9UNm1fbHI1R0hncXBIR0h2NUJBN1otcjJYSTktUEhrVEg0NXJCd2lCQi1YUXlCMWNRWUVDSmJOc0lkdVJkbEpqUGVMc0VKSzBLaGpt?oc=5",
-   "feed": "베트남 한국 은행 OR 신한베트남 OR 우리베트남"
-  },
-  {
-   "title": "[인사] 현대자동차그룹",
-   "source": "연합인포맥스",
-   "time": "2026-12-17T10:50+09:00",
-   "region": "kr",
-   "category": "시사",
-   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFAwbFVOVnZGdGJnSjBETF9VOThDb0dHbUtjSFcyZHZHcjBXeTRJMEoxOXF3SFdLcHZJVkpuRjE0bXZBMHhZemlXcU5RVmtKbHYwQU5zcEFhdmZjaE91NmotQ2tnd0Z4SndyYXRKLXdOX2E?oc=5",
-   "feed": ""
-  },
-  {
-   "title": "\"AI 데이터센터 투자 광풍, 금융시스템 흔들 뇌관\"",
-   "source": "지디넷코리아",
-   "time": "2026-12-17T10:48+09:00",
-   "region": "kr",
-   "category": "경제",
-   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9qV2RaRkk2dVNUTDlPbmFwOXhYNnVFbzFjV20tVDJUUWtyb3Y5ZWRJX0ZfNGNleDlCRkV4OWVwQW5Uekd2Y2c2alFXbVZxb0ZWOUVlRmNn?oc=5",
-   "feed": "#BUSINESS"
+   "feed": "베트남 금융 OR 은행 OR 중앙은행"
   },
   {
    "title": "한은 지방 이전 갈등 격화‥노조, 파업 찬반 투표 추진",
@@ -243,6 +315,15 @@
    "category": "금융",
    "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1iRVBUWmo1aDBnWmJGcUh3VDViYmFCWWVxQi1iNlFtUW5iZlNDMUJtd05ENFlMVnVGR0J1STI1bHNXd2pOZzBUbmw0VUhUdnlQLWc?oc=5",
    "feed": "베트남 한국 은행 OR 신한베트남 OR 우리베트남"
+  },
+  {
+   "title": "한국은행 부서장들 “지방 이전 중단하라…대외신인도 추락 우려”",
+   "source": "채널A",
+   "time": "2026-12-17T10:42+09:00",
+   "region": "kr",
+   "category": "속보",
+   "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1rbWtDUm42aVpDd2hqMUFuaDMwRk84VjR0QVlfNnk2RmxCN2poZFJQd3BtSFlveDRxTlN5V2xSc1VBREswUjNKRDQ0eWM2ZzNXMXNYVjFvemVtLUdzQUHSAWNBVV95cUxQSkVoR3g1UXM1NnJvaEpBSkU1WWpHZ1hFZS11QWNrSUhoQkJqLUdGdXREZVM4VjdjbnktSHM5NFRfWlcxRS0zUkp1aDZtczNLMlQxM1o5bFlTM2tjWFZkalhBdFE?oc=5",
+   "feed": "속보"
   },
   {
    "title": "조희대 탄핵심판 재판관도 논란...2명 빠지면 어떻게 되나? [이슈톺]",
@@ -272,22 +353,13 @@
    "feed": "속보"
   },
   {
-   "title": "러트닉, ‘삼성 지분 15% 요구’ 보도 부인…김정관 장관 문자까지 공개",
-   "source": "한겨레",
-   "time": "2026-12-17T10:41+09:00",
-   "region": "kr",
-   "category": "시사",
-   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1CQ2xzdWRBTktYMEFsUFZxTDNhS3QzQUFoVkI4Ukh3RXhpX3lsSTZuTnJ2cTd6NFFyWGhGbHZCZE5kUzhIVTR5Z1ZreUdLZjRkQ2c0bG9TcEJWcFc2NGVqcDJOODdNTVh0aE9rR1lQcw?oc=5",
-   "feed": ""
-  },
-  {
    "title": "서울중앙지법, '조희대 탄핵 대응' 전체판사회의‥다음 주 개최 유력",
    "source": "MBC 뉴스",
    "time": "2026-12-17T10:38+09:00",
    "region": "kr",
-   "category": "사회",
+   "category": "시사",
    "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFA5SnFjUW1DWHZybTVyVUJlMldBX2Y1V0xSdmFERXExUnpMcmFmTEZxeXlkWXVoUG1fNG5NYXlLNUtxSkE5TG5SVzc1TEhsblJueWc1WTRLVHdPY3JUcHpVODNLdkh5Ukk2U1B3S0RacXRneEhhZ0xRX9IBeEFVX3lxTE16aElXY0E5clRkRFRySlRodnNPRnE4c0phZ2VjLUl3d0dGcnFRZnF0VVc3LTh1Q1ZHSjcxQkRhUnlmcGgtZ2ZTRFNKZVRrTU0waUhRMktFNWdKdXQwLWF2cUt4NmZzTXlhaWtUcy1zcVItVHoxcDU1TA?oc=5",
-   "feed": "#NATION"
+   "feed": ""
   },
   {
    "title": "교보생명, 보호아동과 베트남 ‘사랑의 집’ 4채 건립",
@@ -299,30 +371,21 @@
    "feed": "베트남 사회 OR 사건 OR 사고"
   },
   {
-   "title": "‘반간첩법’ 혐의 한국인 중국서 징역 8년…외교부 “영사조력·중국 소통 계속할 것”",
+   "title": "보청기 껴도 말귀 알아듣기 어렵다면…“뇌도 훈련이 필요해”",
+   "source": "헬스경향",
+   "time": "2026-12-17T10:29+09:00",
+   "region": "kr",
+   "category": "시사",
+   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9kdkZVY1haVngyTmtMUlBURmhwcXcxUXE2RXVYUUhQTk9kMjV0TFdRVFo1QjJSdWF5elZwS1NjMnZDaGdCQmxHTlY0LXhKOGFPT3RPV2tScE1kUHU1MW9jSE11YS05Z05PUFc4?oc=5",
+   "feed": ""
+  },
+  {
+   "title": "중국서 ‘반간첩법’ 혐의 한국인 징역 8년…정부 “영사조력 계속”",
    "source": "한겨레",
    "time": "2026-12-17T10:27+09:00",
    "region": "kr",
    "category": "사회",
    "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5GcjZKLUc3cWpBZGIyXzh4amhLU0RkdjhLdndjUl9DM3hBYmJSY3Q0SC1jcGlseENHcEczY3BBb0JvN2RxXzR6NGFFazl4VXV6R0gxVFNwT2ZTV3ZSSUwzRHozYXE0VDRMenF6b0hYa21WOW93?oc=5",
-   "feed": "#NATION"
-  },
-  {
-   "title": "미·중 정상회담, 북한 논의 '아주 짧았다'? [Y녹취록]",
-   "source": "YTN",
-   "time": "2026-12-17T10:24+09:00",
-   "region": "kr",
-   "category": "경제",
-   "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFB1QU1yajhLX1pLVHN6Y0Z4R2JBNG9yb1NoVDBxV3g0b0NwQ09NUW1XME41aXM2N0FkdWxINURpR2xtVFJ4amduckU2VTBuY1lzMXEzQTdhcG9IbXR5OVE?oc=5",
-   "feed": "#BUSINESS"
-  },
-  {
-   "title": "한준호 행안장관, 취임사서 \"수사기관 공정성·정치적 중립성 보장\"",
-   "source": "MBC 뉴스",
-   "time": "2026-12-17T10:22+09:00",
-   "region": "kr",
-   "category": "사회",
-   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5Hb3lzT3R6clN3RWxSR1dUYm41ODFMdURrcDBBc3VRV1dnaGowRTBpRkE2NlZxRHlYVHhNdW9IZjlzaFdtVXh4UEhpQk04Z3JBclQxT3VmVGRrZ3dQOTNwcnlCcC1yR2kxbUhtVUJyakV6T0tnQWFOUtIBeEFVX3lxTE83QjY2b1NFUUg1WGhYUTl4S0VCeXp4cFkza2pSeXhfb1JEbjV2RVo4d1k4UHR0UzNrZWV2NU1lRFJZWmhUYzdiOEh5bjBCNS1FRnZLN0FmZVVZYzVTQ3E1YWhEd2hjQnVtT181TUF4LTRvbmttTDlhRA?oc=5",
    "feed": "#NATION"
   },
   {
@@ -344,6 +407,15 @@
    "feed": "베트남 비자 OR 거주증 OR 출입국"
   },
   {
+   "title": "김영진 \"민심과 싸워 이긴 정권 없어… 李 지지율 하락은 한준호 임명 때문\"",
+   "source": "조선일보",
+   "time": "2026-12-17T10:15+09:00",
+   "region": "kr",
+   "category": "시사",
+   "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPR3BJek5VdTRpYjVBVVVtandIVlVwR3A0LXBUMFRLM1RYUWVGMjNuSl8zd2Z2YzZpU2tYTFNIaDI4VjBZMVEtck04Mk9vUk4wWnBkaWE2UG92Y01SVTgwdnRTbEVTUnFpdUN6Rml0aUhtOUs0TEVlZXRjTzk2TWc2SzdUaGNvUQ?oc=5",
+   "feed": ""
+  },
+  {
    "title": "한준호 “앞으로 100일 이내에 일상 밀접한 과제 집중 해결”",
    "source": "동아일보",
    "time": "2026-12-17T10:14+09:00",
@@ -354,30 +426,21 @@
   },
   {
    "title": "한준호 \"국정운영 중추부처 장관, 무거운 책임감\"",
-   "source": "연합뉴스TV",
-   "time": "2026-12-17T10:12+09:00",
+   "source": "연합뉴스",
+   "time": "2026-12-17T10:10+09:00",
    "region": "kr",
    "category": "속보",
-   "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1MYTd6aVNPdWp2WUlRM0hPWm1Gc2dJcUNNWHRGRVFFNHllZmpnX1hpSDQ5bThjREtqUUp5bHlQNndWZE5idm5XdzYyTEhEMDJ2b3VTSXpVUVk0b3dMQ1RRSmlYVkl0Y2s?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9uYTlTbTZpTUxnZkxMclRlRmtsQXVDOTEwMU9rREc3T0RzdnJndVpSVWJNZWx1UFcxQlJiTDhGR3RZWENvN3ZXX191N0tWbFFDbDlUSWhIWFBETnPSAWBBVV95cUxQZnJMUnN2U2dEUVpnX1dUN3c5eDQ1OURKSlVZNTh4YXl6QXZXNG9WNWp6NVluVks0eUw5RHZLbWJUcjNrSGhlZTNSd1Y4ejhjaEVwNHVMTXNjSnU0dHdLQWI?oc=5",
    "feed": "속보"
   },
   {
-   "title": "한준호 장관 취임식…“시급한 과제 100일 내 해결”",
-   "source": "KBS 뉴스",
-   "time": "2026-12-17T10:10+09:00",
+   "title": "마이크론이 이끈 반등, 뉴욕증시 3대 지수 일제히 상승",
+   "source": "네이버페이 머니스토리",
+   "time": "2026-12-17T10:07+09:00",
    "region": "kr",
-   "category": "시사",
-   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBVcEg5dUxzWXpyZnVEOTFrRy1lanNQQXFqcjdoWWY1b1NnV0Q2SWdubFMwaVdGZ1NnSTFWRnJ5RFR2VU9rZFM2RGRPMmdIdG5mRzZrM1hBc085WEk?oc=5",
-   "feed": ""
-  },
-  {
-   "title": "망원경 구경 확대 없이 해상도 10배↑…천문연, 적응광학 기술 개발",
-   "source": "전자신문",
-   "time": "2026-12-17T10:09+09:00",
-   "region": "kr",
-   "category": "시사",
-   "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBUQWVLU09xNlhEYTFXMmpaNDRwMzhId0tFNU9NcmFWdkNTbkczRnBLR044c0RTaVVZQmJTSkE0N2E4bGxfOEZRZ3VlQ081dw?oc=5",
-   "feed": ""
+   "category": "경제",
+   "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE4yRzVxdGZUMXlfdFhhcTdWMWpZdlJKbzNzeThpNGJ0ZVZCVU9Kd2wwVjR5ZTV0WFM1LS1CM016M19ZNUlQNjJMZ1FDSU9MMHJuR2lMYXptaGE?oc=5",
+   "feed": "#BUSINESS"
   },
   {
    "title": "12월 17일 아침 하노이 교통 상황: 탐찐 교차로에서 차량 3대가 충돌하는 사고가 발생했습니다.",
@@ -416,21 +479,12 @@
    "feed": "베트남 비자 OR 거주증 OR 출입국"
   },
   {
-   "title": "수능서 스마트기기 활용한 6명 ‘10년간 응시 제한’…휴대전화 소지 등 88명은 1년",
-   "source": "경향신문",
-   "time": "2026-12-17T10:00+09:00",
-   "region": "kr",
-   "category": "속보",
-   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5jNlFtSUpGQzhHaHU0V19IQnIxem9LZ3BuSGNGbFVSWk9EaW1DUTFuWkxvc2xxNTdPbTUzMXozc3dUamwweXZSUE5MczBDSXVGTGVUblJUeVRoUdIBX0FVX3lxTE1uR0R3RUVYM2NLVkVrTHpqNEl1Z2dsWDhYaTYyRG44eDNmZkVEbmktVHlWb3NyVDYydXRtckFKTDcxSXBYZ0d3ampXWW5NTzJSd1NqWUpjZllXMkFsdER3?oc=5",
-   "feed": "속보"
-  },
-  {
    "title": "헌재, 전원재판부 평의 개최…'曺 탄핵심판' 논의",
-   "source": "연합뉴스 한민족센터",
+   "source": "연합뉴스",
    "time": "2026-12-17T10:00+09:00",
    "region": "kr",
    "category": "속보",
-   "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE83aklUMnQ4VHJHVmNIMkVRLUhoX3JvRGVuZUhHd2JOMi1UbHNyeFhYS1h2TERhNTRNUXprZHF1VDMyaFNOYTR4VWNuTG5XZUUtS1hOemlKRDlFdE1kN0ZvQnMySjZRR3ZTb0JEaUpWOXEwVVEw?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE15R1V2Z0Q1WU1fMmJjeFE5QmpDZEUybHFJZFl1RU9QNWdqLW1uaDVNQnI0X2ZSNHFEaDZBaEtaTkV3cjRVVmhmY1hpUEstMkhscDJxaHNsMElMeU3SAWBBVV95cUxPTHdJOWtHUmdhNy1TRkdCS2RIb1lwUEw5UllLMFItbUZfbXBRUmxjTkdnVlB6MklTX0FQVW5tMDl3V1Z4dGh5OC1RNW5odjM2elJPY1Z1NDYwV3NBYVNuZlI?oc=5",
    "feed": "속보"
   },
   {
@@ -443,13 +497,13 @@
    "feed": ""
   },
   {
-   "title": "메리츠證 \"코스피 급락은 글로벌 반도체주 재평가 여파\"",
-   "source": "연합인포맥스",
-   "time": "2026-12-17T09:49+09:00",
+   "title": "서울중앙지법 ’탄핵대응’ 판사회의 소집...내주 유력",
+   "source": "연합뉴스TV",
+   "time": "2026-12-17T09:52+09:00",
    "region": "kr",
-   "category": "시사",
-   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFA1cUFrTVFXOHFzWnQ3NTNPTEpiWHFVUVpGV3dNSW94YnJIbXVvZmwtUWxhbmdFREcwbWdpWjFoLUp0dk9zUFZLbGt5Q1ZEamVtQU13YnFUWWU1MVdMVG5kWmlrMkwyQ040Q2YwSm95bWQ?oc=5",
-   "feed": ""
+   "category": "속보",
+   "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBmZ19WMktzd25xRXU2VnNCRzAxSVZSVE5POHBsSV9BTDcxeEo3V2o2UVNsNXlzUmZ2LUp6ZEc4RVdvakZmNGhDcTgxelJUVnBEWHFkZzR4SGhwb3Z1WlVNSldTMUpBcTg?oc=5",
+   "feed": "속보"
   },
   {
    "title": "'어벤져스:둠스데이' 개봉 첫날 67만...'듄3'는 10만 동원",
@@ -461,15 +515,6 @@
    "feed": ""
   },
   {
-   "title": "서울중앙지법, 전체판사회의 소집 요건 충족…대법원장 탄핵 논의",
-   "source": "KBS 뉴스",
-   "time": "2026-12-17T09:45+09:00",
-   "region": "kr",
-   "category": "속보",
-   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFAtUVRxNm9FSXplYV9ydVVBMjc2N3ZFUnBmY015UXoxTlpmOWdmaHRWQlhoUE5VckxUZndYbE5Dc19PeXphc3Njd29PQUlDYXVIZjI2NTllb3BpRVU?oc=5",
-   "feed": "속보"
-  },
-  {
    "title": "'가능한 사랑' 전도연, 美 팜스프링스국제영화제 공로상 수상",
    "source": "MBC 뉴스",
    "time": "2026-12-17T09:35+09:00",
@@ -477,15 +522,6 @@
    "category": "시사",
    "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE15TVFNSW5faGkxXy1KS3l0SEdUN1ZNWGtsb1pZWU9XN05vRUJwMGU2bmx3M0NmRWlfdTJwVzJ0SkxtcDlKdHdtZktMVTNYbGdKeFRGSmVOMVNQTGlZaW1LcjJtUmR3aGxQNXZuSld5MFJ3bk45S1HSAXZBVV95cUxPSGNzM2dfdTJaeGhnNTBSTS1HWVpBRWh1V3pFNVF0WXBvRFJ2NXk0ZU1mbFBZUFJPSHVVRHh6QVUtcEw1UDZDaGRTd1JpcFZjZjJTMlJiZzg2dzNCdWlONEg1UGgxWDM0cjRTUHdJOUtvQlNNUGh3?oc=5",
    "feed": ""
-  },
-  {
-   "title": "선관위 특검, 허철훈 전 선관위 사무총장 피의자 소환···‘공추비 의혹’ 윗선 수사",
-   "source": "경향신문",
-   "time": "2026-12-17T09:29+09:00",
-   "region": "kr",
-   "category": "속보",
-   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9pSGVRQ1hGa0VWRzBYTzF4emk5bkJ6eVlubmRnVkhsd0NUWTViYlF6NVNhd0NvbjBjODlvZjRackZ6T2pCcFVHOTNGd1lYbUc3dFktTUFXdFVFd9IBX0FVX3lxTE5YZk95anI4MW9XLTJvZC15VFVnalphc3p1QXRBcm52Yk44S3VJM2ZGV3JpR0J1VFJTcTNzUldTR19UeDlqUS1hUXBkV09WTURua0lmZHpGeDBHckxHcU5n?oc=5",
-   "feed": "속보"
   },
   {
    "title": "‘40억 빚 대납’ 공방 끝낸 이혜영… “이상민 사과 받아들인다”",
@@ -503,6 +539,15 @@
    "region": "kr",
    "category": "경제",
    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5DSnFqa3BlVnRta0xxVmpvNFpXbU95Sm0tQjhHbHFQanZxTXNBc05rZE51c21xVGdQbDZlM3d2R0xZT1pzRXc0YldCZ2djc0NjSzZJNkN1Wm9VLWs?oc=5",
+   "feed": "#BUSINESS"
+  },
+  {
+   "title": "미래대응기금의 운용 방식·수입 기반 강화 방안 Q&A",
+   "source": "대한민국 정책브리핑",
+   "time": "2026-12-17T09:26+09:00",
+   "region": "kr",
+   "category": "경제",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPaTZEamg4TEk2bXpGdlprU0llYU1DYzVhejBkUEVHNWN5dklERHlXRGd0SlF3cjhkdXdXTDN1UENtTG5NYXBoYWRqbWV5cVg5dXlBTFp4TXJvRngwNC1YamtNMTBVU2RiVmdPYUhmbTNrQVZfOVV5LV9lWjNhMm91QWhUTm4yWEJhMmd2cElmNGhvbGQ5aVJwMTZUUTFyQjkyMlE?oc=5",
    "feed": "#BUSINESS"
   },
   {
@@ -524,22 +569,13 @@
    "feed": "베트남 비자 OR 거주증 OR 출입국"
   },
   {
-   "title": "충북 청주·충주 양돈장 2곳서 구제역 항원 검출",
-   "source": "돼지와사람",
+   "title": "[속보] 코스피, 미국 반도체 순풍에 3% 급등 출발",
+   "source": "조선일보",
    "time": "2026-12-17T09:15+09:00",
    "region": "kr",
-   "category": "속보",
-   "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBqUndrMWxZZ3RjWjVSY3lKZVlxUThvV2d1aXkxcVc2V0RNMERORTg4enRvNjlGYjU1bktoTXJiNkVVRFhwNXBocjhxNENHQTBydy1UaXpITl9LNEc3WkE5Mm9UaVU?oc=5",
-   "feed": "속보"
-  },
-  {
-   "title": "미국 4개 주, ‘고위험 AI’ 개발 중단 첫 소송…“주민 생명 건 러시안룰렛”",
-   "source": "한겨레",
-   "time": "2026-12-17T09:14+09:00",
-   "region": "kr",
-   "category": "경제",
-   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1TVmZnU2lZQnRVQllDdlBhRDhqWFZzMWVpeDFmQW1YOWtnSHl3SVo3TEE1dzFRZHV0LU1IdWhibHJQejU4MkhINlpTUG9BSmxyRUUweWFveDdHOW54S3Uwb2xLNHFvNTR1cE01MEtNSQ?oc=5",
-   "feed": "#BUSINESS"
+   "category": "시사",
+   "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPcjZvVnAwc1hhUGg2S3FOc0I2TWRKU3BoOFdpdkcxbWhieXVFbk9XMjhOSlFfMTlfdVZwYUY0RnAzdTZlTllkOUNXMy1iU0w2VmNGVkdIWUM4VTdpQ25VQjZUMDNydUljaXJRTzlpMUFqTVNfb0ZRZjVsRWplN2tPWQ?oc=5",
+   "feed": ""
   },
   {
    "title": "오늘(12월 17일) 미국 달러 환율: 미국 달러가 사상 최고치를 경신했습니다.",
@@ -551,15 +587,6 @@
    "feed": "베트남 동화 환율"
   },
   {
-   "title": "‘지방 이전 반대’ 한은 노조 “파업 찬반 총투표 추진”",
-   "source": "중앙일보",
-   "time": "2026-12-17T09:08+09:00",
-   "region": "kr",
-   "category": "속보",
-   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBQM0RYQW1ZX3VJeHJseWJ6QTlSUlYtYnlmU1A0S21NTmwtYUJIcHZlRFVxd05SMEJlT24zUDRnR1JSTVdjWmZQWkx3R3E4MUI0RVZDUkZn?oc=5",
-   "feed": "속보"
-  },
-  {
    "title": "베트남, 15년 만에 ‘1인당 노동생산성’ 2배 향상…실질소득은 74% 증가에 그쳐",
    "source": "인사이드비나",
    "time": "2026-12-17T09:00+09:00",
@@ -569,13 +596,22 @@
    "feed": "베트남 경제"
   },
   {
-   "title": "트럼프 \"조속히 베트남 재방문 희망\"...2027 푸꾸옥 APEC 전폭 지지",
-   "source": "아세안데일리 뉴스",
-   "time": "2026-12-17T08:56+09:00",
-   "region": "vn",
-   "category": "시사",
-   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5NN01FMlk5NTNWaTZPVkJ5RzV6OGJRZllITFItR19YeXBOdG4zajUwLWw0RUp5Y3pCZ2x3TTgySnF6ODNMdU1YOHVYMHJFQWZ3WGo4N0ExM2oybUlYYVJIaEk2aVF0Y1V0Z19JY0VBV0w?oc=5",
-   "feed": "베트남 공산당 OR 또 럼 OR 총리"
+   "title": "미 4개 주, ’고위험 AI’ 개발 중단 소송…“주민 생명 건 러시안룰렛“",
+   "source": "연합뉴스TV",
+   "time": "2026-12-17T08:53+09:00",
+   "region": "kr",
+   "category": "경제",
+   "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBvRUR6US1mYjBZZ3ZmRDRTbFBfY0RPbWs1b0lMUTlWYjBzcnEtS3FBeFdyNHdqNUtiOTZhYjVLQU9SLWhGcnhZanZmekVSU05BM2Rfa1VkM0dhaFNKaWt3UldOMHpzS3c?oc=5",
+   "feed": "#BUSINESS"
+  },
+  {
+   "title": "내년 GPU 추월하는 ASIC…AI 반도체 '설계의 시대' 열리나",
+   "source": "연합인포맥스",
+   "time": "2026-12-17T08:46+09:00",
+   "region": "kr",
+   "category": "경제",
+   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9KZVpOZlNrMkp0SUdfVHAtVXFRQTF4N1BJMUJXVGxaeWJZcmtjTVJFMWxsZFhseGxBNEtNT1VDZVJycTF1STFaQ2VRVWRoUFVKckZVLXJiWlBndkFUR25OdDI1a3VyU1BkWGJQZHMzR24?oc=5",
+   "feed": "#BUSINESS"
   },
   {
    "title": "[내년 韓경제] 질주하는 수출·뒤처진 소비…온기 확산 기대감↑",
@@ -596,39 +632,12 @@
    "feed": ""
   },
   {
-   "title": "“중소기업도 대기업도 사람을 안뽑네요”…신규 일자리 3년 새 70만개 줄어",
-   "source": "매일경제",
-   "time": "2026-12-17T08:16+09:00",
-   "region": "kr",
-   "category": "경제",
-   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5oVEJzN1E0Vm1LSGlOdEdYOFhPd0M3VVV1OTN0d3FSclFvUjMwUmdES2ZxanVTQWJ2QmJPelo5TENtSTliNWhwRjY0Z19uOUtiT0lKQg?oc=5",
-   "feed": "#BUSINESS"
-  },
-  {
    "title": "'나는 솔로' 35기 첫인상 3표 휩쓴 정숙…\"내가 얼마나 예쁘다고 생각해?\" [종합]",
    "source": "머니투데이",
    "time": "2026-12-17T08:13+09:00",
    "region": "kr",
    "category": "시사",
    "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFA2ODdISm5nZzl1S2pCdUg3ZmNlYTFPWmpuS3ZLNlMtYXlPVjYzNmNqdElGVll2OS1ObjRFeUxKSDI1d1JhelYyUWhpSFE0Y3pZNENwN1VNV0I4dkhqRDZaMGFMRG9NcHVob0RaYUtlS0JoNTjSAXhBVV95cUxQRjVfWFRXUlJreUR4UFVHb09pdm5zY203UjRCM0hkZGREVHd6Y0VRUExhZkxDZ0tMcGstdVBhN09lVHpldFpnUzMyTV9pQmVmNmJFU0kxRFVmNm5NdllHcDczckpFd0pHdHlfTlJkNjBLeHF1dy1oVnk?oc=5",
-   "feed": ""
-  },
-  {
-   "title": "美상원 출석 앞둔 러트닉, SNS서 적극 반박…\"대중 반도체 통제 강화\"",
-   "source": "연합인포맥스",
-   "time": "2026-12-17T08:11+09:00",
-   "region": "kr",
-   "category": "경제",
-   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9ndXRrTjNqbk5GY0VkSEVtdk9pT2lnRmhpeEIzQXJpTktELXN1YzdZZkV5OWJCUTZPTVhCS2tuRGk0RDJpYjRzekxrN2JDeGNpN3VPUURfdUE1bTJwa0pHVjlEd3N0bFMwZmJuV3BhdmY?oc=5",
-   "feed": "#BUSINESS"
-  },
-  {
-   "title": "이현중, NBA 입성 마지막 수능…20일 'G리그 윈터 쇼케이스' 출격",
-   "source": "뉴스핌",
-   "time": "2026-12-17T08:09+09:00",
-   "region": "kr",
-   "category": "시사",
-   "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE0xT3c4OFlZUGpTbk1LdGRnMEh4RGwybFJGWmdERUVEVG5BbE5ENUt2eS1CaVo4ekpReFFhSFM5U2RuMEo0OE8ycHVGT1pQSnRIZTU4WGx3anhsZ29U?oc=5",
    "feed": ""
   },
   {
@@ -639,15 +648,6 @@
    "category": "시사",
    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5PVzFCNW4yMjRUSk1hVkJzelVUdHYwZ3RXVVN0VDBoM1YxU3JIbHJkOUduS0Q1eWk3SUhDakFDWVV4ZDBaSUhwNWRIUzdpMkwyaEk5OHRkb084dw?oc=5",
    "feed": ""
-  },
-  {
-   "title": "이 대통령, 페루 순방 중 임웅순 외교장관 임명…한미정상회담 참석 전망",
-   "source": "연합뉴스TV",
-   "time": "2026-12-17T07:39+09:00",
-   "region": "kr",
-   "category": "사회",
-   "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE94RWFrdTIyanpBcFFRREh3R054WVJkaGYwelhpcjNCV1JKWkVsV3ZrSFF2bDNfa05fdVFUM2U1Q2lQQ2hhWm53b2pFRmM0amxab1RrWmxSanh3d1FUMklBRXJpLTJmWk0?oc=5",
-   "feed": "#NATION"
   },
   {
    "title": "‘통합 대한한공’ 오늘 출범…국제선 여객 50% 차지, 소비자 부담 커지나",
@@ -686,31 +686,49 @@
    "feed": ""
   },
   {
-   "title": "필라델피아 반도체 6% 급등‥국제유가는 3% 안팎 올라",
-   "source": "MBC 뉴스",
-   "time": "2026-12-17T07:12+09:00",
-   "region": "kr",
-   "category": "경제",
-   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9xTi03NTlIUUpXV3RqQnJCRlJEMGQwYXA0ckg4MTI0MDh4NXV0dU9pdjFQM0s5dFBvMEtqb0pOWW84b3hUeVFSdmFuR0g5SmZYd21kV2pQeTJYYzVHb29zVzRvOFdJTFFiZWNjTk8xdGNUQklIS0HSAXZBVV95cUxNZklsT1lHN3hidnVaSnpESU9PbGNCSEI0ZTZFbVlRNE1MWERMTi1ncXNwZ2lJd2pQVUpJMGt4d1BFZkVtWTM1OVNBU1NwOFNQRW41SkdYYm8zZU5Dd2Npd0pCRzE2ZXVHc1p1SFlSN04wVmFaOUZ3?oc=5",
-   "feed": "#BUSINESS"
-  },
-  {
-   "title": "러트닉 “‘삼성 지분 요구’ 기사 철회하라”…김정관 장관 “충격” 문자도 공개",
+   "title": "이 대통령, 임웅순 임명안 재가…청 “한-미 회담에 외교장관 필요”",
    "source": "한겨레",
-   "time": "2026-12-17T06:57+09:00",
+   "time": "2026-12-17T07:13+09:00",
    "region": "kr",
    "category": "사회",
-   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1CQ2xzdWRBTktYMEFsUFZxTDNhS3QzQUFoVkI4Ukh3RXhpX3lsSTZuTnJ2cTd6NFFyWGhGbHZCZE5kUzhIVTR5Z1ZreUdLZjRkQ2c0bG9TcEJWcFc2NGVqcDJOODdNTVh0aE9rR1lQcw?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE42NUxpQ29KbS1VdTNsd0lhQ3l5Y2F4eXdFNUtJM0czMXFtdmw3N1pTeWZuZmpvbXJXaUktdWZLRkc5OHpwNjUteS0wZkxTYUpmcU9mRjdCLThleUJMY2lZcGxxUVJfRklZTUtRZkx2WVRhczcx?oc=5",
    "feed": "#NATION"
   },
   {
-   "title": "WKBL에 불고 있는 '사쿠라 열풍'... 올스타 팬 투표도 1위, 신한은행도 1위! 복귀하자마자 '22점 16리바운드' 폭발",
-   "source": "머니투데이",
-   "time": "2026-12-17T06:50+09:00",
+   "title": "[2026결산] 숨가쁜 집권 2년차 보낸 李대통령…국정 성적표는",
+   "source": "연합뉴스",
+   "time": "2026-12-17T07:11+09:00",
+   "region": "kr",
+   "category": "사회",
+   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9OYjJqbVltY1hHSWQ1cFZoWWZodVp3RU1sYlN0dzVhU0NLNl9iX2NvakJGdGF2NnNKZjhSVXJiQl9PbmQ1aU9oZFZveGpsNmNzSkhiRXBSekVJM2PSAWBBVV95cUxPekJHMWIwa2lTTU54QUlxQkdIS3pEQV96aGtQcGt5Vy1KYmc1Tm9sY0JtYWstZzBiS19VbTZ0SUlsbzk3SXVfQjYybGtSQ0JSUG5tVnVma2VvZ1ItcGxKR2g?oc=5",
+   "feed": "#NATION"
+  },
+  {
+   "title": "한국산 자동차 부품, EU산 인정 ‘빨간불’…한국차 업계 타격 우려",
+   "source": "KBS 뉴스",
+   "time": "2026-12-17T06:45+09:00",
+   "region": "kr",
+   "category": "경제",
+   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFB1Qzd2U21PQ3NDSjZIajM2RlZ2RGhOaGZwZXhQZW9VZVZFNTh1NzhELXZQRVJ6MGIwTUNwVkptTV9BeDZnLUZnY2RrcTI5MkkxejBMX2ZuYXJPakk?oc=5",
+   "feed": "#BUSINESS"
+  },
+  {
+   "title": "와우 포에버, 성기사·사제·주술사 회복 능력 강화",
+   "source": "재경일보",
+   "time": "2026-12-17T06:32+09:00",
    "region": "kr",
    "category": "시사",
-   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5ka0VrcE1ENUVuUzljVTBwbUJSOXNzSWNUanN3d3pXazB4Q216QThNSG16WXVuSk04SjRpd2JpbnhncElwV1ZEbUg1bGlKY2tsUC05N2R3UVpIZlpBVWoyVXhLajZQd1BhZ1HSAW9BVV95cUxPSW0wWHc4NmI0RGRjSmJFZ2hYZXR6TTlOVENBVjRpUVNFOVUxMlJlYXhQNHA3SkhBZ1NsUk9IS1JSUVE5dVF6dkJPRzlheDdkdWRxM2pyUHBZWFZLb0h3ZDNtZ2VFRE50NE1reXNPbHM?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1LU28ybG45QnVpTGRyTDNjYnctZ2ZKRmp4YzIzLUEtZmRURXAyajlIWVZUUkNhUmxyYmlJaHRjSTl0c2ItRV9taFNMQQ?oc=5",
    "feed": ""
+  },
+  {
+   "title": "아시아나 품은 '통합 대한항공' 오늘 날갯짓…항공산업 새 시대",
+   "source": "연합뉴스",
+   "time": "2026-12-17T06:01+09:00",
+   "region": "kr",
+   "category": "경제",
+   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1zNWx3d2l0ZmYyT29fNThDQUtWcHNvdms0MmJ3cU82N3Z4VEZmRTY4LXZtWm5uZzNJd1ZwaW9yb2pfWWxiQ19IbVJFZDZfdzJGMDBVUWFXaEIyWUHSAWBBVV95cUxORkFMY3hINEsyTjlHMFcteWhCU1Bnai1OVDZwMXFQblg1ME9hRWNsNHV5aHFZeGtQSFpJRWZtdGxEY0EtNE9iTTJfT2VOSW9VaEotdGR3ZTJaZVdrWWZCWW8?oc=5",
+   "feed": "#BUSINESS"
   },
   {
    "title": "[오늘 날씨] 오후부터 비 그치고 찬 바람…강원산간 또 폭설",
@@ -722,31 +740,13 @@
    "feed": ""
   },
   {
-   "title": "HBM 경쟁 ‘높이’에서 ‘효율’로… 삼성·SK, 빅테크 비용 절감 요구에 대응 고민",
-   "source": "Chosunbiz",
-   "time": "2026-12-17T06:00+09:00",
+   "title": "[핌in아산] 신한에 발목 잡힌 우리은행 전주원 감독 \"김단비 컨디션 좋지 않았다\"",
+   "source": "뉴스핌",
+   "time": "2026-12-17T05:00+09:00",
    "region": "kr",
-   "category": "경제",
-   "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQUmVOSHljWE1JV2paa2NIMUctUmk3MHhmeG5nOXV3aTJKdVBkeDVjZHhGNDk0MnpMd1ZIZ3lGOXk5QkIwZUVkZjkweThpa2xsMmp6Z0JSS2dyMkpnaFRuQWV2dFRUY0pLNmY5LS1BRVJfU1FnYWtMX2ZSWVRTNFNIM0F30gGWAUFVX3lxTFA5MDVJcnNZclJ5bHB0NlZCSW01ZlFUXzF6YjRaUTI0Q1lpN1k1MVA4SFE5X0V0RUNvMmdXd1M2UzAxbnItTEpTUHhTQjgyaHhoQl9LTTgyM2hRSTdfTlgtVHNtU1hES0N6WHpjbWRPVUhBbUVoLTRtS0ZqYlRudlMxZl94SmI3Z2VNWGNQZUhocXZ2TUZxZw?oc=5",
-   "feed": "#BUSINESS"
-  },
-  {
-   "title": "애플, 마이크론과 11.5조원 美반도체 동맹…5G 모뎀 메모리 공급",
-   "source": "연합뉴스",
-   "time": "2026-12-17T05:10+09:00",
-   "region": "kr",
-   "category": "경제",
-   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBrZHVIN3d0cUtGaXU3S2kyLXVLaFdDYS1HMzN1Nl9BbWQxUHhVNUsxNDk1NDFZV2ZydlpvSjAxdjU4VkFDWXE1NGhtdWdOR1Jpd1EzUlV4X2YweGPSAWBBVV95cUxOSkFvWHFtcjBDcklqVDBVWUhiZHdNaGxvOXRTOG5WZWlPb2h5MjItMnp1WW1ocWY1UnRHMHlWZUVHUkxEbVpPRHFQejgwY2NIcmxCTkg4Z18yNzA0S3ZzNVg?oc=5",
-   "feed": "#BUSINESS"
-  },
-  {
-   "title": "동아제약, 에코바디스 ESG 평가 ‘실버’ 메달 획득",
-   "source": "MEDI:GATE NEWS",
-   "time": "2026-12-17T04:08+09:00",
-   "region": "kr",
-   "category": "경제",
-   "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE4yYWN2dlR0MGRucGVEODJQb1g3M2VPOWdRaHk5YzFSMlFfMG5KVUJuZ2d1Tk4zeUhVMWhHUG5URmxGMlhYZU5yWDhfZnc3ZkN6YlpERTFEdw?oc=5",
-   "feed": "#BUSINESS"
+   "category": "시사",
+   "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE53WTN3d09RUFBkdlZnOTBLbDBRZXVpSEg4Y3E3d3hsbGNic1NoV2ppc0RZMVZWREFzTGFCY1BjcDhONjhBZjFwcDBIQVRtTEZfdm5EN3FmcndGZ0lG?oc=5",
+   "feed": ""
   },
   {
    "title": "의료급여 입원 식대 수가 13.7% 인상…1식 4230원→4810원",
@@ -795,12 +795,39 @@
   },
   {
    "title": "[사이테크+] \"126억년 전 초기 우주서 원시은하 발견…최초 별 형성 단서\"",
-   "source": "연합뉴스 한민족센터",
+   "source": "매일경제 마켓",
    "time": "2026-12-17T01:00+09:00",
    "region": "kr",
    "category": "시사",
-   "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1JMUhWWHF1OURRQ004VmxULW15ZzZUYjREc3VKa3R0SFpzNk4yYmNnVmtEQTVOelp5R1FPODJBNHpWSFNhSVZheXFlMTBZaTBMMkp2R3JJZkhZcG92WDRWQWJVZzl5cmRRSXlkbzE3ZFNWV1Zz?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5tRGNZYWdpS0tyZzY0aWhUUGVmTGNueWF6ZWV5akFGLW00QVVNNVNZQlRtdHZsWG1ndzlqd2R1NXZ4UXY5MllyQThsQ2lfc0pURlE?oc=5",
    "feed": ""
+  },
+  {
+   "title": "[단독] 서대문 대학가 화재…‘불법 방 쪼개기’가 청년 피해 키워",
+   "source": "한겨레",
+   "time": "2026-12-17T00:55+09:00",
+   "region": "kr",
+   "category": "사회",
+   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5WQmQ3M082WUcyNmpXeF9HcnVwb1NoVVc1TnYzaGQ4bGQwS21HbEFpbnRSd3NySE9WdkptbWwtWUh6ZzYyVDBTbzhiaHdJS1E2SkE0bmlFUDJXWUgyTzlYX0RSRm4wM3lUeWp2VFRhdjREdw?oc=5",
+   "feed": "#NATION"
+  },
+  {
+   "title": "“20분 걸어 배달”…강남 아파트 ‘오토바이 금지’ 이어 ‘집회도 말라’",
+   "source": "한겨레",
+   "time": "2026-12-17T00:54+09:00",
+   "region": "kr",
+   "category": "사회",
+   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9JS2VhQXpyb0VZRzVKQlotTU9PM1VSTThjQkFTeHNrVVFtanJfUWthUkt4OG52WjJwNlVoTzdPYzZIandPN1Fzd2IyOEhsQ3ktTFZ1cHlVZFBfRzdRLTEyWE9DZk85UzJPYjdPbU1TZG9KQQ?oc=5",
+   "feed": "#NATION"
+  },
+  {
+   "title": "‘조희대 탄핵’ 정국 첫 법원장 사의…법관 ‘연쇄 사직’ 이어질까",
+   "source": "한겨레",
+   "time": "2026-12-17T00:53+09:00",
+   "region": "kr",
+   "category": "사회",
+   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5ZMGJIcVZmSmhuSGpRR294N1A0VEZrb2hqN0pCeW5Ea2hOWEZDVURUdWw1ek1jczZXaXVMbmlfM3hjQ1Q5MmZja0F2U2ZjTm5GMVFOSXZ4M3Y5RnZNekdUMWFCOHdGWU9qd1RCYTNLbnNFZw?oc=5",
+   "feed": "#NATION"
   },
   {
    "title": "한미 정상, 18일 회담… 원잠·핵연료 농축 등 논의",
@@ -812,30 +839,12 @@
    "feed": ""
   },
   {
-   "title": "탄핵 역풍 커진다... 21개국 148개 대학 해외유학생도 시국선언",
+   "title": "한미 국방장관 \"내년초 SCM서 전작권 전환연도 논의 진전 기대\"",
    "source": "조선일보",
-   "time": "2026-12-17T00:45+09:00",
+   "time": "2026-12-17T00:11+09:00",
    "region": "kr",
    "category": "사회",
-   "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQOEV2cURyUnlfcTg2al9ZaGp4Uk5KZjNJLTQtVVluaEM5dkZsMDJzX1R1bmFKQ2p4a1V4V1B0MXZPd1hPWm9aUU5qVXJQdy1ydk95dF9tY1dCQmxNdkJQRDZMeHN4RklGNWN0eGlpeTJVdTYyMW5wNjRlRm9qUF95TmhLX1V3QjQ?oc=5",
-   "feed": "#NATION"
-  },
-  {
-   "title": "한미 국방장관 “내년 초 전작권 전환 목표연도 발표 기대”",
-   "source": "한겨레",
-   "time": "2026-12-17T00:17+09:00",
-   "region": "kr",
-   "category": "사회",
-   "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE85QzlVX3AycTYwcjhFSURVa1ZEMXJINGRoWldKUFZWT3ZfLUdvTHZscVJJZ1dySnJoT0ZTZXFYaUk2N1c1dXcxenBxeGxvV3VWX0xaZkdoZGp6TkV0dHR5QkRrdlZvMUNE?oc=5",
-   "feed": "#NATION"
-  },
-  {
-   "title": "[사설] 박상용 검사 끝내 ‘닥치고 면직’, 참으로 무도한 정권의 보복",
-   "source": "조선일보",
-   "time": "2026-12-17T00:10+09:00",
-   "region": "kr",
-   "category": "사회",
-   "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPR1YwRjRSN1p0aTJBM0tXWUZ3djNOVTBmcTNmbUNOcnV3enlTS1YzcW9QU2pwZzVsZXVSWTVqZmozU0t3RU1ueWpJYnRqc3hodTFkd2Y3TXZ6Uk94ckhvOFNpVXh0Rmh0YzFTZTFXd3ZrTkVETUhmRTNBUFNvNmh1ZTFOdjJ5UQ?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPNDVUdXhyeE9XNUJkcU9jMlFob3ZlOXFBTkxiVEZvMTZtX0didWpXSllDMk1ZZkdjalFlVkFBQ0RKaXo1SEg4ejBJWWVXcXg4amJDV05RRDRRNlJEWnF1cjBDZXFpbGlITzF5TUZtY2xqU05adllzSjIwWWV1MzExeHNVWmg0MFFTTFhac0pCNkU3QQ?oc=5",
    "feed": "#NATION"
   },
   {
@@ -855,6 +864,15 @@
    "category": "생활",
    "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNaWVYc1NzOHViS3BaeEhqMEt0Qkw5R0d5Rks4ZEIxYlNqbUJ5djdGcHdZSzNaZUZBOGN0aHFyeG9BaHVPTGpKR1diOXJrT09FLXpsblhSRHZGQnU5QmZLWUpPbXVKaGhfRGI3dU5jRGFhSUxTM21zOURBWHRKcDJicUltRFlHWXB0aGREZmlkajRHbVJJWlU0SDJEQjZLU2M?oc=5",
    "feed": "하노이 날씨 OR 태풍 OR 미세먼지"
+  },
+  {
+   "title": "베트남 사회과학 전자저널 창간",
+   "source": "Vietnam.vn",
+   "time": "2026-12-16T23:50+09:00",
+   "region": "vn",
+   "category": "사회",
+   "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9QWEFhRlhfUHFNZVMyNV9RdW5peE4tVkx5d0lkeXJmZVhucXdlVngwQzRYZFN2Q1B2VXJBRDhleGJjSEJ6Z0lGbndncUE1QW5yS0pTSEJZek1kU2FTZ2VwQ3M2LTZGUHYydmE3T0lGMjB1eGpmN0cxdGYwa0R6dw?oc=5",
+   "feed": "베트남 사회 OR 사건 OR 사고"
   },
   {
    "title": "이용상 황숙 고려행 800주년, 하노이서 기념식…베트남-한국 우호 다져",
@@ -885,11 +903,11 @@
   },
   {
    "title": "엔젤스헤이븐, 베트남 통합교육 25주년 기념 국제 컨퍼런스 개최",
-   "source": "한국장애인신문",
+   "source": "배리어프리뉴스",
    "time": "2026-12-16T21:54+09:00",
    "region": "krvn",
    "category": "교민",
-   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFB0TVpMVTc3ejRvOF9iNGtSc2Nib2tQdUxsdkRJeFhPS2FJb0w4Y2NqZTVpbjZLeHFiUHRMMzZNOU4xM003V3JTQ3NhZFBhaU95eVlrTFAzYjdaMkxJQ2g5N2h1NzJnZVRnME9sRGlsc2RvOEM2bFHSAXhBVV95cUxQOFVBZFRvaE1Fd3V1SVpPVF9NSXNObndjX2o1WnVUV2p4R29lckpPSUFiRmUyTjNtSHlxTGI5MC1nZ2pHUkxNa21pTDRnYkdCTERrZkRGbkZXMmt2bjFGdWJmQ1Z0dDV2YWZFQ2NSdnNRSWtqdU1DeGY?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE4xWGNONFFpazdkWXFBOWpGVUNocEE4MjRTQ1ZJbDJDRDhleWp4bmNfOGRYZmVrcWdWMUdoRUVHRmxsSTB5NWwzR0dYQktfaXFWeTJWeWY4Nk52enJzbkFrXzYtUHQ1WWxHQlZKZWY5LXhGYlU?oc=5",
    "feed": "베트남 한국국제학교 OR 하노이 한국학교"
   },
   {
@@ -900,15 +918,6 @@
    "category": "생활",
    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9YTndIWW1NNEZWOWVEWWlSTGhRV1BxSzdSTmpGaUxDQ3c5X29ZXzQ1X3NMNHJhRk9QUzQ4TjlHdFlQSTBQRVR5aExZeXBhZDZzaUh3RjAtdWszcDTSAWBBVV95cUxOMFhIV3FrOWp0UkpfUndDVVJNemZfT3dWMG9yQjlzTW9PV3p6QVNPYU4xZnQxbXJmdEF1U0dGOUJsT3p0VDZCbVNfaXUzX25tNUdaT0tENUtsUVpabFRfbTY?oc=5",
    "feed": "하노이"
-  },
-  {
-   "title": "초2 피아노 학원비도 공제될까?…올해 달라진 연말정산 혜택",
-   "source": "대한민국 정책브리핑",
-   "time": "2026-12-16T21:21+09:00",
-   "region": "kr",
-   "category": "경제",
-   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE45VFp2Y1RjTlJ5UTV1STROVlVNcXVEeDVqVGUzal9KdFdGcmVUVVdpU3d1OWdCQkdjeVNmaXBxMlhoMVVzZ1o1VUNvb000N3Q5UEpkUU9nTTRYRm83Q1FoWXJROWtBV1JYNXFZZw?oc=5",
-   "feed": "#BUSINESS"
   },
   {
    "title": "[유통] 베트남 현대식 유통망 확장…2027년 점유율 경쟁은 더 치열",
@@ -961,17 +970,8 @@
    "time": "2026-12-16T20:00+09:00",
    "region": "krvn",
    "category": "교민",
-   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9vZFpFM3MtbmpnbzVYR1dTdld4STRIUlYzSy1OVkcwemdtYVN3Z01qLUxYeXp3aVBBLXVBY3VkZVpBYUFaNEEyc0E4bm5VQXpual9nam1XTWxoLUQ4cVhtLThDb0xZdV9HaXc?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1kRTlvcGR6MVhpZEtkTlFSc1RaN2ZwLWswYXc3NG4yYjJDejZaTWNDb0h3VmxzVFRXN0dpbFdnaVQyN2VHd3pKblVjS3Yza0xxRFBSU3BOM05oYjBHckJCbTU1eGFuQXJTYnZv?oc=5",
    "feed": "베트남 한국국제학교 OR 하노이 한국학교"
-  },
-  {
-   "title": "대나무 기내식 먹고 중국 도착…쌍둥이 판다의 첫 여정 [지금뉴스]",
-   "source": "KBS 뉴스",
-   "time": "2026-12-16T20:00+09:00",
-   "region": "kr",
-   "category": "사회",
-   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBCTVFrSTZzdGhaWFFoY1hXZE0yN0RRV25KSHhfQk5pM2t3ZExsZ1o3d3NYVHJyQmNpSkU1S1dCVVB0TlRGQ1AyaENHN1A0dGYxbEJvVjNrZTlla1k?oc=5",
-   "feed": "#NATION"
   },
   {
    "title": "순익은 1위, 자본은 꼴찌…미래에셋파이낸스베트남, 추심팀장 실형 딛고 '보증'으로 버틴다 [베트남 진출기업 해부]",
@@ -1001,13 +1001,13 @@
    "feed": "하노이"
   },
   {
-   "title": "‘바닥이 안 보인다’, 이재명 정부 레임덕 위기···“대통령 스타일·국정기조 전환해야”",
-   "source": "경향신문",
-   "time": "2026-12-16T17:55+09:00",
+   "title": "원·달러 환율 1,350원…한 달여 만에 최고",
+   "source": "매일경제TV",
+   "time": "2026-12-16T17:53+09:00",
    "region": "kr",
-   "category": "시사",
-   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE14WDRCeU5GM3lmNl9aeF9JQ0RUT2YxdnlyemlKWk4tNTg3UjM1RHZWX1dKNnVQejlhQzEzUk9HVDZzVWVhbTd0cEs5NlRoWkE2UzhybXhQWlFuUdIBX0FVX3lxTE1IZzNYQmQzVlBueVNFVWJtVjhMcHJLTE00RFpudTZVTDNNd2pMWnhzTVNZUXRCTkluaFVkT2hCVW5rRVdfRlRBUm9pUlhQMnFPdm5CU01KXzlYc09lVzF3?oc=5",
-   "feed": ""
+   "category": "금융",
+   "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE81VlduQnpwMEJNQmNJZ1AyWlRUZFNHbEViRUtYQVlQa29VRG1vYTY3dXFDSUJjWDNFRW1pTGh5dV9zbF9xWWlfazhUUHMyY09JTXB1c015TnRfMlZCQW9WbENJdlVwVFZS?oc=5",
+   "feed": "원달러 환율 OR 기준금리 OR 코스피"
   },
   {
    "title": "차량 검사 스티커가 두 달 동안 취소되자, 운전자는 교통 경찰을 '피하기 위해' 직접 색깔 스티커를 인쇄해서 차창에 붙였다.",
@@ -1017,6 +1017,15 @@
    "category": "생활",
    "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPNUNiVzlraHB2czZxYmRjWno1YnpUSWZ3U0RYQlQtTXpibUVGdFdLZ2hWU2NOc2NxM3BGV3lVXzQ2bkI4NGdQZU5wS2JqV3FKUTVQVzVsYjAtTUZOV1VBSHdIaDZNUGFuZWNQdXktWUo1RU5UVktUNHdCQTAzYUZsSVV5Vy1hbkJlQjZGaGtjWHlick5UTEJQWGZTYl9yeGpR?oc=5",
    "feed": "하노이 교통 OR 지하철 OR 오토바이"
+  },
+  {
+   "title": "FT \"러트닉, 작년 한미회담 전 이 대통령에 삼성 지분 15% 요구\"",
+   "source": "연합뉴스",
+   "time": "2026-12-16T17:26+09:00",
+   "region": "kr",
+   "category": "사회",
+   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFB4TXNDSzhQMnM3eTZuamgtQ2w1SmFnWGZ3QmtBUmxvMDdyb0k5QjMzWm9SNVpuTU9ZMXZaRU9SYWY5QXlVdl9CX2pmdzRrU1J5ZF9DTXhLSGV0NlXSAWBBVV95cUxPNVpCU0pHdE5IYUloS0QwcFhNMzlJRzdaYURmR0o1ODJwSE1ReDVPX01fbWJlNVoxblk3dnNQMnVSSWZqNEJwemhqWEZoWGNlbG1SUGVRa0NnakhuSi1aakE?oc=5",
+   "feed": "#NATION"
   },
   {
    "title": "하노이시는 도심 교통 혼잡을 줄이기 위해 7개의 도로와 교차로를 확장합니다.",
@@ -1055,15 +1064,6 @@
    "feed": "하노이"
   },
   {
-   "title": "하노이는 음력 설 연휴 기간 동안 1~3차례 강한 추위를 경험할 수 있습니다.",
-   "source": "Vietnam.vn",
-   "time": "2026-12-16T16:50+09:00",
-   "region": "vn",
-   "category": "생활",
-   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNOGk0aHhtS1F6eldtQ082NVF0cFdSS2QtWlV1aUpibTJhendTRk9ETi01M1VqUWRScHZJWkdnRjktc0NEaEFDRFUxa0hsek84RGhXSkhCTXQ3ZV9DT2ZqODJDeFFEYndJeE5LM1pCV1JNRVNMSnlOeVQ0RmxFbWdLb19YNFJRUU01dUZGZS1mdEtEWEx1WHZjMTFvZ3J4dw?oc=5",
-   "feed": "하노이 날씨 OR 태풍 OR 미세먼지"
-  },
-  {
    "title": "오일근 롯데건설 대표, 호찌민 넌득빌라 토지할당 승인",
    "source": "CEO저널",
    "time": "2026-12-16T16:48+09:00",
@@ -1082,15 +1082,6 @@
    "feed": "삼성 베트남 OR LG 베트남"
   },
   {
-   "title": "원·달러 환율 1350원…한 달여 만에 최고치",
-   "source": "강원도민일보",
-   "time": "2026-12-16T16:18+09:00",
-   "region": "kr",
-   "category": "금융",
-   "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE00QUxHM0lGZm9XeVhLWGd3QjZvOENFRG14VndOZi1Lc1V3SXBxRkpiZHZWc0Z1SDU1YUZLVkUyNXlxV3RrbU1BeUphOVZRYzN6anFiOGQ3NU1VMUUwWEYxV2ozV0lHVW8?oc=5",
-   "feed": "원달러 환율 OR 기준금리 OR 코스피"
-  },
-  {
    "title": "트럼프 “베트남과 무역협정은 황금 표준”…미-베트남 양국관계 새로운 장 열어",
    "source": "오피니언뉴스",
    "time": "2026-12-16T15:54+09:00",
@@ -1107,15 +1098,6 @@
    "category": "생활",
    "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFA0RnFzR3lpX2dUd2dYR19VblN6R3pEaG1CUFY0QUdFQVBERzBFR1pXTGtXZEo0dU9Sc09WTUZGd1A3TnVjTlhmM1N3Z2xUVDVWY1I3bjRfTVF6RFN4THlpVWZlSFdyVnVLTW5WRA?oc=5",
    "feed": "베트남 물가 OR 전기요금 OR 휘발유"
-  },
-  {
-   "title": "'배달 오토바이 출입 거부' 청담동 아파트, 경찰에 '집회 제한' 민원 제기",
-   "source": "MBC 뉴스",
-   "time": "2026-12-16T15:37+09:00",
-   "region": "kr",
-   "category": "사회",
-   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1nNG1DRVVuczRFM2V6Q0FJSnhIbHpkbE00VmlsakUtUGdVVG9KVW91bFN4RFlVdE5HZlZGenJBbEtxNDBkWF9feEs1Qk9OajJrdXJrcHM5MFh6RVNSMmRsVXlQNTE4Rjhna3RaS0NJbU11VHIwTmJqSNIBeEFVX3lxTFBkSVllejRFOTBiV0N6ZnFzWGVVbWFXcy1rQlhSdWxMYzlDWFpvd0paZG5XNXM1NVByb012Q1VtbGRGZWg2NWQtejNjVldHVVFWUWllbzRERTd5dGNDQnBsaUE1TWhKQlc4a2JpV2Mwck9Ob1ZXT2doMA?oc=5",
-   "feed": "#NATION"
   },
   {
    "title": "[외환] 원/달러 환율 5.6원 오른 1,350.0원(15:30 기준가)",
@@ -1163,13 +1145,22 @@
    "feed": "베트남 부동산"
   },
   {
+   "title": "롯데카드, 베트남 소상공인 대출 시장 공략…매장관리 스타트업과 협력",
+   "source": "더구루",
+   "time": "2026-12-16T14:17+09:00",
+   "region": "vn",
+   "category": "금융",
+   "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1oZHE1Z0ZkdlZBMnVJcWtsbmRzMzcyOHpYQmxZTDB1YTA4MnUtNElnMzB2S1Z3c2ljSDA0VnRJai11RlFLaTNIN2lpUGJ6LTE1RmR1VHhqR2E1WFhjbmNSMlVCOA?oc=5",
+   "feed": "베트남 금융 OR 은행 OR 중앙은행"
+  },
+  {
    "title": "LG이노텍, 국내·베트남 반도체 기판에 3조원 투자 추진",
    "source": "토요경제",
    "time": "2026-12-16T14:05+09:00",
    "region": "krvn",
    "category": "경제",
    "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5fM2tDNEp3MTg0Vlh1QmQwd3hGZWEzOWxGZ0hVMm96WGphdk1yU19iRzZKSVZXYU5DalNnOFAyS0t2UlRnVV9UcER2RlQxS3diaG1IUjRQVXRYeWlTTnd4Q9IBb0FVX3lxTE03aUpmTEk2bnZidE51VE0yWkZ2bWhxLWp5azB4SS1ZVHdmU2ZNb0NQem4zT2ROS044Z3lzdTlFLUlMb1VvLUJZVXljMzFMR2pNVW16WjhoNEM4UXM1elgtZWZCTFJERW9jZmFJeXFndw?oc=5",
-   "feed": "삼성 베트남 OR LG 베트남"
+   "feed": "한국 베트남 협력 OR 교역 OR 투자"
   },
   {
    "title": "롯데몰 '웨스트레이크 하노이' 베트남 장관 표창…유통현대화·친환경 인정",
@@ -1350,6 +1341,15 @@
    "category": "생활",
    "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFA4WldJbFRvNzJrM0NLeFBzMmkzNkVCRE92Z2VGOWtuQ1E4eWVBOXpzVHU0cExFWWk3S21jVDh1OXpWQTZXWjJfRw?oc=5",
    "feed": "베트남 비자 OR 거주증 OR 출입국"
+  },
+  {
+   "title": "'철저한 현지화'로 베트남 정부 표창 거머쥔 이 회사, 어디?",
+   "source": "아세안데일리 뉴스",
+   "time": "2026-12-16T09:53+09:00",
+   "region": "vn",
+   "category": "경제",
+   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBIWWJqTTFwUFdZdm53YUpCZGMxUkx6TVg5dEt3bF9xQkFfeU1FLXJGaUlObjJWd1JGbThoMXZiWlhmelhsZDVqaTBJYnppQjYybEdxaGptYkZJbUlkdnlXZUFyaU4zbmpUYjFWX215cWpqUQ?oc=5",
+   "feed": "베트남 경제"
   }
  ]
 }
