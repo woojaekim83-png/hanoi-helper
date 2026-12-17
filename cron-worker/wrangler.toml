@@ -1,0 +1,17 @@
+# 베트남 생활 도우미 예약 실행기 — 설정·배포 방법은 docs/예약-실행.md
+name = "hanoi-helper-cron"
+main = "index.js"
+compatibility_date = "2026-11-01"
+
+# 웹 주소 없이 예약 실행만 (외부에서 부를 수 있는 주소를 만들지 않음)
+workers_dev = false
+preview_urls = false
+
+[triggers]
+crons = ["*/30 * * * *"]   # 30분마다 (매시 정각·30분) news.yml 실행 요청
+
+# Cloudflare 대시보드 → Workers → hanoi-helper-cron → Logs 에서 실행 기록 보기
+[observability]
+enabled = true
+
+# 비밀값(코드·저장소에 넣지 않음): npx wrangler secret put GH_TOKEN

@@ -18,6 +18,12 @@
 
 글이나 데이터만 바꿀 때는 `data.js`와 `viet.js`만 고치면 됩니다.
 
+## 자동 수집
+
+뉴스·시세·날씨는 GitHub Actions 「뉴스 수집」(`.github/workflows/news.yml`)이 30분마다 모아서 올립니다.
+GitHub 자체 예약은 자주 밀리기 때문에, Cloudflare 예약 실행기(`cron-worker/`)가 30분마다 정확히 실행을 요청합니다.
+설정 방법, 토큰 교체, 점검 방법은 [docs/예약-실행.md](docs/예약-실행.md)에 정리했습니다.
+
 ## 내 PC에서 미리 보기
 
 ```

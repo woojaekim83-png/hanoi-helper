@@ -1,11 +1,16 @@
 # 자동 수집: 30분마다 뉴스·시세·날씨를 모아 news.json / market.json / weather.json을 갱신합니다.
 # GitHub 저장소의 Actions 탭에서 "Run workflow"로 바로 실행할 수도 있어요.
-# (GitHub 사정에 따라 실제 실행이 몇 분~수십 분 늦어질 수 있어요)
+#
+# 실행을 부르는 곳이 두 군데예요 (자세한 내용: docs/예약-실행.md)
+#  1) Cloudflare 예약 실행기(cron-worker/)를 켜 두면 매시 02분·32분에 정확히 불러요 (workflow_dispatch) — 주 경로
+#  2) GitHub 자체 예약(schedule)은 15분마다 시도해요. 실행기가 없거나 멈췄을 때의 예비 경로예요.
+#     GitHub 예약은 자주 밀리거나 빠져서(2주 평균 30분 예약 중 35%만 실행, 12/16엔 11시간 공백)
+#     이것만 믿을 수 없어요. 예비 실행은 뉴스가 25분 안에 갱신돼 있으면 수집하지 않고 바로 끝나요.
 name: 뉴스 수집
 
 on:
   schedule:
-    - cron: '*/30 * * * *'      # 매시 00분, 30분 (30분 간격)
+    - cron: '7,22,37,52 * * * *'   # 정각·30분은 GitHub가 붐벼 잘 빠지므로 피함
   workflow_dispatch:
 
 permissions:
@@ -18,20 +23,31 @@ concurrency:
 jobs:
   fetch:
     runs-on: ubuntu-latest
+    timeout-minutes: 45            # 어딘가 멈춰도 다음 실행을 오래 막지 않게
     steps:
       - uses: actions/checkout@v4
+      - name: 방금 갱신됐으면 건너뛰기 (GitHub 예비 예약일 때만)
+        id: gate
+        if: github.event_name == 'schedule'
+        run: python3 scripts/schedule_gate.py news.json 25
       - uses: actions/setup-python@v5
+        if: steps.gate.outputs.skip != '1'
         with:
           python-version: '3.12'
       - name: 뉴스 모으기
+        if: steps.gate.outputs.skip != '1'
         run: python scripts/fetch_news.py
       - name: 오늘의 시세 모으기 (우리은행 환율, Petrolimex 유가)
+        if: steps.gate.outputs.skip != '1'
         run: python scripts/fetch_market.py
       - name: 날씨·미세먼지 모으기 (지점·도시 전체)
+        if: steps.gate.outputs.skip != '1'
         run: python scripts/fetch_weather.py || echo "날씨 수집 실패 — 기존 값 유지"
       - name: 통화별 환율 기록 (우리은행 기간별환율, 그래프용)
+        if: steps.gate.outputs.skip != '1'
         run: python scripts/fetch_history.py || echo "환율 기록 실패 — 기존 값 유지"
       - name: 바뀐 내용 올리기
+        if: steps.gate.outputs.skip != '1'
         run: |
           git config user.name "news-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
