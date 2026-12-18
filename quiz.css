@@ -5,9 +5,18 @@
 .tabs .tab { font-size: 13px; padding-left: 0; padding-right: 0; text-align: center; text-decoration: none; color: var(--slate); }
 .tabs[data-count="7"] .tab { font-size: 12px; letter-spacing: -.4px; }
 .tabs[data-count="7"] .tab > span[aria-hidden] { font-size: 17px; }
-/* 탭 8개 이상(맛집·항공권·골프 포함): 글자를 줄여 옆 탭과 붙지 않게 */
-.tabs:is([data-count="8"], [data-count="9"], [data-count="10"], [data-count="11"], [data-count="12"]) .tab { font-size: 10.5px; letter-spacing: -.6px; }
-.tabs:is([data-count="8"], [data-count="9"], [data-count="10"], [data-count="11"], [data-count="12"]) .tab > span[aria-hidden] { font-size: 17px; }
+/* 탭 8개 이상(맛집·항공권·골프 포함): 한 줄에 억지로 넣으면 탭이 33px까지 작아져 누르기 어려워서,
+   손가락 크기(폭 56px 이상)로 두고 탭 줄을 옆으로 밀어 보게 해요. ⚙️ 설정 버튼은 오른쪽 끝에 고정 */
+.tabs:is([data-count="8"], [data-count="9"], [data-count="10"], [data-count="11"], [data-count="12"]) {
+  display: flex; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain;
+  scroll-padding-right: 48px; /* 고른 탭을 끌어올 때 오른쪽 ⚙️ 버튼에 가리지 않게 */
+}
+.tabs:is([data-count="8"], [data-count="9"], [data-count="10"], [data-count="11"], [data-count="12"])::-webkit-scrollbar { display: none; }
+.tabs:is([data-count="8"], [data-count="9"], [data-count="10"], [data-count="11"], [data-count="12"]) .tab { flex: 0 0 auto; min-width: 56px; padding-left: 6px; padding-right: 6px; font-size: 12.5px; letter-spacing: -.3px; }
+.tabs:is([data-count="8"], [data-count="9"], [data-count="10"], [data-count="11"], [data-count="12"]) .tab > span[aria-hidden] { font-size: 18px; }
+.tabs:is([data-count="8"], [data-count="9"], [data-count="10"], [data-count="11"], [data-count="12"]) .tab-gear {
+  position: sticky; right: 0; min-width: 44px; margin-left: auto; background: var(--canvas); box-shadow: -8px 0 8px -4px rgba(0,0,0,.08);
+}
 .tabs .tab-gear { display: grid; place-items: center; border-bottom-color: transparent !important; }
 .tabs .tab-gear:active svg { transform: rotate(60deg); transition: transform .3s; }
 

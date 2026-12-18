@@ -51,6 +51,14 @@ const TABS = ['today', 'rate', 'viet', 'news', 'bank', 'life', 'quiz'];
 function showTab(name) {
   if (!TABS.includes(name)) name = TABS[0] || 'today';
   document.querySelectorAll('.tab').forEach((b) => b.setAttribute('aria-selected', b.dataset.tab === name));
+  // 탭 줄이 옆으로 밀리는 경우(탭 8개 이상) 고른 탭이 화면 밖이면 보이게 끌어와요
+  // (오른쪽 끝 ⚙️ 버튼 폭 48px만큼은 가려지므로 그만큼 비워 두고 계산)
+  const bar = document.querySelector('.tabs'), cur = bar?.querySelector(`.tab[data-tab="${name}"]`);
+  if (bar && cur && bar.scrollWidth > bar.clientWidth) {
+    const l = cur.offsetLeft - bar.offsetLeft, r = l + cur.offsetWidth, view = bar.clientWidth - 48;
+    if (l < bar.scrollLeft) bar.scrollLeft = l;
+    else if (r > bar.scrollLeft + view) bar.scrollLeft = r - view;
+  }
   document.querySelectorAll('main > .panel').forEach((p) => (p.hidden = p.id !== 'panel-' + name));
   store.set('tab', name);
   if (location.hash !== '#' + name) history.replaceState(null, '', '#' + name);
@@ -384,7 +392,7 @@ function renderPolicy() {
   const diff = p.refinancing - p.prevRefinancing;
   $('#policy').innerHTML = `
     <div class="pol-main"><span>재융자금리 (기준금리)</span><b>${p.refinancing.toFixed(2)}%</b>
-      <small>${diff < 0 ? '▼' : '▲'} ${Math.abs(diff).toFixed(2)}%p</small></div>
+      <small>${Math.abs(diff) < 1e-9 ? '변동 없음' : `${diff < 0 ? '▼' : '▲'} ${Math.abs(diff).toFixed(2)}%p`}</small></div>
     <div class="pol-sub"><span>재할인금리</span><b>${p.discount.toFixed(2)}%</b></div>
     <div class="pol-sub"><span>최근 결정일</span><b>${p.changedAt}</b></div>
     <div class="pol-sub"><span>다음 발표일</span><b>정해진 일정 없음</b></div>`;

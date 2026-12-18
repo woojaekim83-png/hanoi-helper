@@ -64,7 +64,10 @@ async function tdLoadRate() {
     const vals = rows.map((r) => dong(r[1]));
     const today = vals[vals.length - 1], prev = vals[vals.length - 2];
     const lo = Math.min(...vals), hi = Math.max(...vals);
-    tdRate = { today, diff: today - prev, pos: hi > lo ? (today - lo) / (hi - lo) : 0.5, day: rows[rows.length - 1][0] };
+    // 한 줄 형식: [날짜, 매매기준율, 송금 보낼 때, 송금 받을 때, 현찰 살 때, 현찰 팔 때] — 현찰 살 때 = 원으로 동 현금을 살 때
+    const cashBuy = rows[rows.length - 1][4];
+    tdRate = { today, diff: today - prev, pos: hi > lo ? (today - lo) / (hi - lo) : 0.5, day: rows[rows.length - 1][0],
+      cash: cashBuy > 0 ? dong(cashBuy) : null };
   } catch { tdRate = null; }
   renderTodayTab();
 }
@@ -77,6 +80,7 @@ function tdRateCard() {
     <span class="td-label">💱 1만원이면</span>
     <span class="td-big">${fmt(Math.round(r.today / 100) * 100)}<small>동</small></span>
     <span class="td-sub">${chgTxt}</span>
+    ${r.cash ? `<span class="td-cash">기준환율이에요 · 한국 은행 창구에서 현금으로 바꾸면 약 ${fmt(Math.round(r.cash / 100) * 100)}동</span>` : ''}
     <span class="td-meter" aria-hidden="true"><i style="left:${Math.round(r.pos * 100)}%"></i></span>
     <span class="td-meter-txt"><span>30일 중 적음</span><span>많음</span></span>
     <span class="td-word"><b>${word[0]}</b> · ${word[1]}</span>
