@@ -87,17 +87,23 @@ function tdRateCard() {
   </button>`;
 }
 
-/* ── 속보 3건 (없으면 최신 기사) ── */
+/* ── 뉴스: 베트남 새 소식 2건 + 한국 속보 1건 ── */
+// 이 앱을 쓰는 사람은 베트남에 사는 한국인이라, 첫 화면 뉴스는 베트남·한-베 소식을 먼저 보여줘요.
+// 한국 속보는 최근 3시간 것 중 정당·선거 정치 기사를 뺀 1건만 아래에 붙여요 (없으면 베트남 소식 3건).
 function tdNewsCard() {
   const items = (typeof newsData !== 'undefined' && newsData.items) || [];
   if (!items.length) return '';
-  const br = items.filter((n) => n.category === '속보' && !isStaleBreaking(n)); // 최근 3시간 속보만
-  const list = (br.length ? br : items.filter((n) => n.category !== '속보')).slice(0, 3);
-  const title = br.length ? '<span class="td-dot" aria-hidden="true"></span>지금 속보' : '📰 방금 들어온 뉴스';
+  const vn = items.filter((n) => (n.region === 'vn' || n.region === 'krvn') && n.category !== '속보' && !POLITICS_RE.test(n.title || ''))
+    .sort((a, b) => String(b.time).localeCompare(String(a.time)));
+  const kr = items.filter((n) => n.category === '속보' && !isStaleBreaking(n)).slice(0, 1);
+  const vnList = vn.slice(0, kr.length ? 2 : 3);
+  const row = (n, flag) => `<a class="td-news-item" href="${esc(safeHttps(n.url) || 'https://news.google.com/search?hl=ko&q=' + encodeURIComponent(n.title))}" target="_blank" rel="noopener">
+      <b>${flag ? `<span class="td-flag">${flag}</span>` : ''}${esc(n.title)}</b><small>${esc(n.source)} · ${esc(ago(n.time))}</small></a>`;
+  if (!vnList.length && !kr.length) return '';
   return `<div class="card td-news">
-    <div class="td-head"><h2>${title}</h2><button type="button" class="td-more" data-go="news">뉴스 더 보기 ›</button></div>
-    ${list.map((n) => `<a class="td-news-item" href="${esc(safeHttps(n.url) || 'https://news.google.com/search?hl=ko&q=' + encodeURIComponent(n.title))}" target="_blank" rel="noopener">
-      <b>${esc(n.title)}</b><small>${esc(n.source)} · ${esc(ago(n.time))}</small></a>`).join('')}
+    <div class="td-head"><h2>📰 베트남 새 소식</h2><button type="button" class="td-more" data-go="news">뉴스 더 보기 ›</button></div>
+    ${vnList.map((n) => row(n)).join('')}
+    ${kr.map((n) => row(n, '<span class="td-dot" aria-hidden="true"></span>한국 속보')).join('')}
   </div>`;
 }
 

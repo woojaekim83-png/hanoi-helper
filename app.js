@@ -125,7 +125,11 @@ const CATEGORIES = ['전체', '속보', '경제', '금융', '사회', '시사', 
 const PER_GROUP = 4; // '전체' 화면에서 분류마다 보여줄 기사 수
 // 속보는 최근 3시간 것만 (수집은 30분마다라 화면에서도 한 번 더 걸러요)
 const BREAKING_HOURS = 3;
-const isStaleBreaking = (n) => n.category === '속보' && !(Date.now() - new Date(n.time) <= BREAKING_HOURS * 3600000);
+// 정당·선거 정치 기사 표시 (scripts/fetch_news.py의 POLITICS_RE와 같은 목록) — '오늘' 탭 첫 화면에서는 빼요
+const POLITICS_RE = /민주당|국민의힘|국힘|조국혁신당|개혁신당|지지율|여론조사|탄핵|최고위|원내대표|당대표|공천|국회의원|대선|총선|지방선거|특검|정당|여야|야당|여당/;
+// 속보 중 3시간 지난 것, 정당·선거 정치 속보는 화면에서 빼요
+const isStaleBreaking = (n) => n.category === '속보' &&
+  (!(Date.now() - new Date(n.time) <= BREAKING_HOURS * 3600000) || POLITICS_RE.test(n.title || ''));
 const newsState = { region: 'all', category: '전체', limit: 30 };
 let newsData = { updatedAt: '', items: [] };
 

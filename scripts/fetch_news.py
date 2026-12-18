@@ -58,6 +58,10 @@ FEED_DAYS = {'속보': 1}   # 검색 기간 (구글 검색은 일 단위만 됨)
 FEED_HOURS = {'속보': 3}  # 실제로 남길 기간: 속보는 최근 3시간만
 FEED_LIMIT = {None: 30, '속보': 12}
 
+# 한국 속보에서 뺄 정당·선거 정치 기사 (은행 이름이 들어간 앱이라 정치적으로 치우쳐 보이지 않게)
+# 외교·정상회담·경제 정책처럼 생활에 영향이 있는 기사는 남깁니다. 앱 화면(app.js POLITICS_RE)과 같은 목록이에요.
+POLITICS_RE = re.compile(r'민주당|국민의힘|국힘|조국혁신당|개혁신당|지지율|여론조사|탄핵|최고위|원내대표|당대표|공천|국회의원|대선|총선|지방선거|특검|정당|여야|야당|여당')
+
 BASE = 'https://news.google.com/rss'
 TAIL = 'hl=ko&gl=KR&ceid=KR:ko'
 
@@ -168,6 +172,10 @@ def main():
                 if '속보' not in title:
                     continue
                 title = re.sub(r'^\s*[\[【(]\s*속보\s*[\]】)]\s*', '', title)  # 앞의 [속보] 표시는 떼고 분류로 보여줌
+                if POLITICS_RE.search(title):  # 정당·선거 정치 속보는 빼기
+                    continue
+                if re.search(r'전해진 속보|속보입니다|속보 전해', title):  # "○○ 중 전해진 속보"처럼 무슨 일인지 알 수 없는 낚시성 제목
+                    continue
             key = re.sub(r'[^0-9A-Za-z가-힣]', '', title)[:40]
             g = bigrams(title)
             breaking = category == '속보' or '속보' in title  # 다른 피드의 [속보] 기사도 속보와 겹치면 빼기
