@@ -33,10 +33,10 @@
    }
   ]
  },
- "updatedAt": "12.23 00:32",
+ "updatedAt": "12.23 01:02",
  "rates": {
   "source": "우리은행 매매기준율",
-  "noticedAt": "2026.12.23 00:21",
+  "noticedAt": "2026.12.23 00:39",
   "items": [
    {
     "code": "USD",
@@ -75,8 +75,8 @@
     "flag": "🇯🇵",
     "name": "엔(100)",
     "unit": 100,
-    "value": 828.17,
-    "change": 2.37
+    "value": 828.12,
+    "change": 2.32
    }
   ]
  }
