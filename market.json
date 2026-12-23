@@ -33,10 +33,10 @@
    }
   ]
  },
- "updatedAt": "12.23 21:32",
+ "updatedAt": "12.23 22:02",
  "rates": {
   "source": "우리은행 매매기준율",
-  "noticedAt": "2026.12.23 20:46",
+  "noticedAt": "2026.12.23 21:46",
   "items": [
    {
     "code": "USD",
@@ -67,8 +67,8 @@
     "flag": "🇨🇳",
     "name": "위안",
     "unit": 1,
-    "value": 199.72,
-    "change": 0.2
+    "value": 199.7,
+    "change": 0.18
    },
    {
     "code": "JPY",
