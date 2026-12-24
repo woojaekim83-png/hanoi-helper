@@ -1,50 +1,50 @@
 {
  "fuel": {
   "source": "Petrolimex 1지역 소매가",
-  "effectiveAt": "2026-12-17 15:00",
+  "effectiveAt": "2026-12-24 15:00",
   "items": [
    {
     "code": "0201007",
     "icon": "⛽",
     "name": "휘발유 RON95-V",
-    "value": 20340,
-    "change": -690
+    "value": 20930,
+    "change": 590
    },
    {
     "code": "0201005",
     "icon": "⛽",
     "name": "휘발유 E10 RON95",
-    "value": 18040,
-    "change": -690
+    "value": 18630,
+    "change": 590
    },
    {
     "code": "0201004",
     "icon": "⛽",
     "name": "휘발유 E5 RON92",
-    "value": 17340,
-    "change": -580
+    "value": 17900,
+    "change": 560
    },
    {
     "code": "0601002",
     "icon": "🛢️",
     "name": "경유 DO 0.05S",
-    "value": 22180,
-    "change": -1620
+    "value": 22350,
+    "change": 170
    }
   ]
  },
- "updatedAt": "12.24 17:02",
+ "updatedAt": "12.24 17:32",
  "rates": {
   "source": "우리은행 매매기준율",
-  "noticedAt": "2026.12.24 16:47",
+  "noticedAt": "2026.12.24 17:15",
   "items": [
    {
     "code": "USD",
     "flag": "🇺🇸",
     "name": "달러",
     "unit": 1,
-    "value": 1337.0,
-    "change": -2.0
+    "value": 1337.5,
+    "change": -1.5
    },
    {
     "code": "VND",
@@ -59,24 +59,24 @@
     "flag": "🇪🇺",
     "name": "유로",
     "unit": 1,
-    "value": 1428.71,
-    "change": -0.94
+    "value": 1428.99,
+    "change": -0.66
    },
    {
     "code": "CNY",
     "flag": "🇨🇳",
     "name": "위안",
     "unit": 1,
-    "value": 199.97,
-    "change": 0.34
+    "value": 200.07,
+    "change": 0.44
    },
    {
     "code": "JPY",
     "flag": "🇯🇵",
     "name": "엔(100)",
     "unit": 100,
-    "value": 825.72,
-    "change": -2.36
+    "value": 825.92,
+    "change": -2.16
    }
   ]
  }
