@@ -320,6 +320,7 @@ const OUTLINE = [
   [103.3, 20.8], [102.6, 21.3],
 ];
 // 가까운 도시 핀 겹침 방지 (핀 끝 위치를 살짝 옮김)
+const METRO_CITIES = ['hanoi', 'hcmc'];
 const ICON_NUDGE = { hoian: [11, 11], danang: [4, -4], hue: [-8, -1], ninhbinh: [4, 5], dalat: [-7, 4] };
 // 꼭짓점을 부드러운 곡선으로 (Catmull-Rom → 베지어) — 둥글둥글 귀여운 국토
 const smooth = (pts) => {
@@ -349,6 +350,13 @@ function renderMap() {
         <text x="${x}" y="${hy + 3.3}" text-anchor="middle">${c.icon}</text>
       </g></a>`;
   }).join('');
+  // 지하철이 있는 도시(하노이·호치민)에는 핀 옆에 지하철 아이콘 → 노선도로 바로
+  const metro = CITIES.filter((c) => METRO_CITIES.includes(c.id)).map((c) => {
+    const x = +mx(c.lon) - 15, y = +my(c.lat) - 9;
+    return `<a href="city.html?c=${c.id}#metro" class="metro-pin" data-return="life" aria-label="${c.name} 지하철 노선도"><title>${c.name} 지하철 노선도</title>
+      <circle cx="${x}" cy="${y}" r="11" fill="transparent"/><circle cx="${x}" cy="${y}" r="6.8" fill="#1c64d9" stroke="#fff" stroke-width="1.3"/>
+      <text x="${x}" y="${y + 3}" text-anchor="middle">🚇</text></a>`;
+  }).join('');
   // 북부·중부 고원에 작은 산, 바다에 배·물고기·구름
   const hill = (x, y, s, snow) => `<g class="hill"><path d="M${x - 6 * s},${y} L${x},${y - 8 * s} L${x + 6 * s},${y}Z" fill="#4f9d5d"/>
     <path d="M${x},${y - 8 * s} L${x + 6 * s},${y} L${x + 1 * s},${y}Z" fill="#3c824a"/>${snow ? `<path d="M${x - 2 * s},${y - 5.4 * s} L${x},${y - 8 * s} L${x + 2 * s},${y - 5.4 * s} L${x + .6 * s},${y - 6 * s} L${x - .6 * s},${y - 5.2 * s}Z" fill="#fff"/>` : ''}</g>`;
@@ -376,8 +384,10 @@ function renderMap() {
       ${hill(28, 30, 1.1, 1)}${hill(62, 30, .9, 1)}${hill(38, 52, .8, 0)}${hill(70, 92, .7, 0)}
       ${hill(132, 196, .8, 0)}${hill(140, 182, .65, 0)}${hill(118, 214, .7, 0)}
       <text x="160" y="170" class="star">✦</text>
-      ${pins}
+      ${pins}${metro}
     </svg>`;
+  $('#metro-list').innerHTML = CITIES.filter((c) => METRO_CITIES.includes(c.id)).map((c) =>
+    `<a href="city.html?c=${c.id}#metro" data-return="life"><span aria-hidden="true">🚇</span> ${c.name} 지하철</a>`).join('');
   $('#city-list').innerHTML = CITIES.map((c) =>
     `<a href="city.html?c=${c.id}" data-return="life"><span>${c.icon}</span>${c.name}</a>`).join('');
 }
@@ -435,7 +445,7 @@ async function geocode(q) {
   return { lat: +(+r[0].lat).toFixed(4), lon: +(+r[0].lon).toFixed(4), city: a.city || a.town || a.state || a.province || a.county || '' };
 }
 function afterSave() {
-  renderDock(); applyAppName(); loadToday(); renderViet(); // 지역에 따라 북부/남부 발음도 바로 바뀜
+  renderDock(); applyAppName(); loadToday(); renderViet(); holidayFx(); // 지역에 따라 북부/남부 발음도 바로 바뀜
 }
 form.addEventListener('submit', async (e) => {
   e.preventDefault();

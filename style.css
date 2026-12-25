@@ -779,3 +779,52 @@ a.day:active { background: var(--accent-soft); }
   91% { opacity: .55; } 92% { opacity: .1; } 93% { opacity: .4; }
 }
 @media (prefers-reduced-motion: reduce) { .rain { display: none !important; } }
+
+/* ───── 휴일 효과 (헤더, holiday-fx.js) — 지역 그림·비 위에 얹고 글자보다는 뒤에 ───── */
+.hero > .fx { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.fx i { position: absolute; display: block; }
+.fx svg { display: block; overflow: visible; }
+.fx-fall { top: -34px; animation: fx-fall linear infinite; }
+@keyframes fx-fall {
+  from { transform: translate(0, 0) rotate(0) scale(var(--s)); }
+  50% { transform: translate(var(--dx), 145px) rotate(170deg) scale(var(--s)); }
+  to { transform: translate(0, 290px) rotate(340deg) scale(var(--s)); }
+}
+.fx-snow { width: 7px; height: 7px; border-radius: 50%; background: #fff; }
+.hero.scene .fx-snow { box-shadow: 0 0 2px 1px rgba(70,120,170,.45); }
+.fx-emo { font-size: 17px; line-height: 1; font-style: normal; }
+.fx-rise { top: 100%; animation: fx-rise linear infinite; }
+@keyframes fx-rise { to { transform: translate(var(--dx), -330px) scale(var(--s)); } from { transform: translate(0, 0) scale(var(--s)); } }
+.fx-fly { left: 0; animation: fx-fly linear infinite; }
+@keyframes fx-fly { from { transform: translateX(-200px); } to { transform: translateX(600px); } }
+.fx-bob svg { animation: fx-bob 2.4s ease-in-out infinite; }
+@keyframes fx-bob { 0%, 100% { transform: translateY(-5px) rotate(-2deg); } 50% { transform: translateY(6px) rotate(2deg); } }
+.fx-wing { transform-origin: 50% 100%; transform-box: fill-box; animation: fx-wing .7s ease-in-out infinite alternate; }
+@keyframes fx-wing { to { transform: scaleY(.35); } }
+.fx-leg { transform-origin: 50% 0; transform-box: fill-box; animation: fx-leg .45s ease-in-out infinite alternate; }
+.fx-leg.l2 { animation-direction: alternate-reverse; }
+@keyframes fx-leg { from { transform: rotate(-16deg); } to { transform: rotate(16deg); } }
+.fx-nose { animation: fx-glow 1s ease-in-out infinite alternate; }
+.fx-bulb { animation: fx-glow 1.2s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -.4s); }
+@keyframes fx-glow { from { opacity: .35; } to { opacity: 1; } }
+.fx-fire { margin: -48px 0 0 -48px; opacity: 0; animation: fx-fire 4.5s ease-out infinite; }
+@keyframes fx-fire { 0% { transform: scale(.1); opacity: 0; } 6% { opacity: 1; } 26% { transform: scale(1); opacity: .9; } 42%, 100% { transform: scale(1.12) translateY(8px); opacity: 0; } }
+.fx-garland { position: absolute; left: 0; right: 0; top: -2px; display: flex; justify-content: space-around; }
+.fx-garland b { position: relative; transform-origin: 50% 0; animation: fx-sway 2.6s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -.5s); }
+@keyframes fx-sway { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
+.fx-drum { position: absolute; right: -22px; top: -26px; opacity: .5; animation: fx-spin 60s linear infinite; }
+@keyframes fx-spin { to { transform: rotate(360deg); } }
+.fx-moon { right: 18px; top: 12px; width: 62px; height: 62px; border-radius: 50%; background: radial-gradient(circle at 38% 36%, #fffbe6 0 30%, #ffe27a 75%, #fbc94a); box-shadow: 0 0 26px 10px rgba(255,220,110,.6); }
+@media (prefers-reduced-motion: reduce) { .fx-fall, .fx-rise, .fx-fly { display: none !important; } }
+
+/* 오늘 탭: 인사말 오른쪽 일출·일몰 */
+.td-hi { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 2px 0 10px; }
+.td-hi h2 { margin: 0; font-size: clamp(19px, 5.6vw, 24px); white-space: nowrap; }
+.td-sun { flex: none; margin: 0; display: flex; flex-direction: column; font-size: 12.5px; line-height: 1.5; color: var(--slate); white-space: nowrap; }
+.td-sun b { color: var(--ink); font-variant-numeric: tabular-nums; }
+/* 생활 탭 지도: 지하철 아이콘·바로가기 */
+.vn-map .metro-pin text { font-size: 7.6px; }
+.vn-map .metro-pin { cursor: pointer; }
+.metro-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; margin-bottom: 5px; }
+.metro-list a { display: block; padding: 10px 4px; border-radius: var(--r-md); background: var(--accent-soft); color: var(--accent); font-size: 13.5px; font-weight: 600; text-align: center; text-decoration: none; white-space: nowrap; }
+.hero.scene .fx-bob { margin-top: 26px; } /* 지역 그림이 있으면 산타·연이 날씨 버튼 아래로 지나가게 */

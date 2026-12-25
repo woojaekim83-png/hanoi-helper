@@ -33,6 +33,18 @@ function tdTodo(c) {
   return out;
 }
 
+// 일출·일몰: 인터넷 없이 위도·경도로 계산 (표준 천문식, 오차 1~2분) → ['06:32', '17:21']
+function tdSun(lat, lon, day = tdDay()) {
+  const rad = Math.PI / 180, n = Math.round((Date.parse(day + 'T12:00Z') - Date.UTC(2000, 0, 1, 12)) / 86400000);
+  const J = n - lon / 360, M = (357.5291 + 0.98560028 * J) % 360;
+  const L = (M + 1.9148 * Math.sin(M * rad) + 0.02 * Math.sin(2 * M * rad) + 0.0003 * Math.sin(3 * M * rad) + 282.9372) % 360;
+  const noon = J + 0.0053 * Math.sin(M * rad) - 0.0069 * Math.sin(2 * L * rad); // 해가 가장 높은 때
+  const dec = Math.asin(Math.sin(L * rad) * Math.sin(23.44 * rad));
+  const H = Math.acos((Math.sin(-0.833 * rad) - Math.sin(lat * rad) * Math.sin(dec)) / (Math.cos(lat * rad) * Math.cos(dec))) / rad / 360;
+  const hm = (j) => new Date(Date.UTC(2000, 0, 1, 12) + j * 86400000 + 7 * 3600000 + 30000).toISOString().slice(11, 16); // 베트남 시각(UTC+7)
+  return [hm(noon - H), hm(noon + H)];
+}
+
 function tdHeroCard() {
   const now = tdNow(), [hi, hic] = tdGreeting(now.getHours());
   const p = getPlace(), c = WX[wxKey(p.lat, p.lon)];
@@ -43,11 +55,13 @@ function tdHeroCard() {
     wx = `<span class="td-wx">${icon} ${esc(p.region)} <b>${Math.round(c.temp)}°</b> ${text}` +
       (air ? ` · 미세먼지 <b style="color:${air[3]}">${air[1]}</b>` : '') + '</span>';
   }
+  const [rise, set] = tdSun(p.lat, p.lon), hol = typeof holidayLabel === 'function' ? holidayLabel() : '';
   const todo = tdTodo(c).map(([i, t]) => `<li><span aria-hidden="true">${i}</span>${t}</li>`).join('');
   const wk = `weather.html?lat=${p.lat}&lon=${p.lon}&name=${encodeURIComponent(p.region)}`;
   return `<div class="card td-hero">
-    <p class="td-date">${now.getMonth() + 1}월 ${now.getDate()}일 ${'일월화수목금토'[now.getDay()]}요일</p>
-    <h2>${hi} <span aria-hidden="true">${hic}</span></h2>
+    <p class="td-date">${now.getMonth() + 1}월 ${now.getDate()}일 ${'일월화수목금토'[now.getDay()]}요일${hol ? ` · ${hol}` : ''}</p>
+    <div class="td-hi"><h2>${hi} <span aria-hidden="true">${hic}</span></h2>
+      <p class="td-sun" title="${esc(p.region)} 기준"><span>🌅 일출 <b>${rise}</b></span><span>🌇 일몰 <b>${set}</b></span></p></div>
     <a class="td-wx-link" href="${wk}" data-return="today">${wx}<span class="td-go" aria-hidden="true">›</span></a>
     <ul class="td-todo">${todo}</ul>
   </div>`;

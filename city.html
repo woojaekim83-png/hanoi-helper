@@ -84,6 +84,31 @@
     .story-tl li { position: relative; font-size: 14px; }
     .story-tl li::before { content: ''; position: absolute; left: -21px; top: 5px; width: 10px; height: 10px; border-radius: 50%; background: var(--red); border: 2px solid #fff; box-shadow: 0 0 0 1px #f1c9cf; }
     .story-tl b { display: block; font-size: 12.5px; color: var(--red); }
+    /* 지하철 노선도 (metro.js) */
+    #metro { scroll-margin-top: 8px; }
+    #metro h3 { margin: 16px 0 8px; font-size: 14px; }
+    .m-key { display: flex; gap: 16px; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+    .m-key i { display: inline-block; width: 30px; margin-right: 6px; vertical-align: 3px; border-top: 5px solid #495057; border-radius: 3px; }
+    .m-key i.p { border-top: 3px dashed #868e96; border-radius: 0; }
+    .m-map { display: block; width: 100%; height: auto; background: #fbfaf8; border-radius: 12px; touch-action: manipulation; }
+    .m-map .river { fill: none; stroke: #d7ecfa; stroke-width: 20; }
+    .m-map text { font-size: 10.5px; font-weight: 500; fill: var(--slate); paint-order: stroke; stroke: #fbfaf8; stroke-width: 3px; stroke-linejoin: round; }
+    .m-map text.on { font-weight: 700; fill: var(--ink); }
+    .m-map text.no { fill: #fff; font-weight: 700; stroke: none; }
+    .ml { cursor: pointer; transition: opacity .2s; }
+    .ml path { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+    .ml.open path { stroke-width: 7; }
+    .ml.plan path { stroke-width: 2.6; stroke-dasharray: 6 5; stroke-linecap: butt; opacity: .75; }
+    .pick .ml { opacity: .13; } .pick .ml.sel { opacity: 1; } .pick .ml.plan.sel path { stroke-width: 5; opacity: 1; }
+    .m-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+    .m-list button { width: 100%; display: flex; align-items: center; gap: 10px; padding: 9px 10px; border: 1px solid transparent; border-radius: 8px; background: var(--surface); font: inherit; color: var(--ink); text-align: left; cursor: pointer; }
+    .m-list button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+    .m-list .mn { flex: none; min-width: 32px; padding: 3px 5px; border-radius: 9999px; color: #fff; font-size: 12.5px; text-align: center; }
+    .m-list span { flex: 1; min-width: 0; font-size: 13.5px; line-height: 1.35; }
+    .m-list small { display: block; font-size: 12px; color: var(--slate); }
+    .m-list em { flex: none; font-style: normal; font-size: 12px; font-weight: 700; color: #b8562f; }
+    .m-list em.on { color: #2b8a3e; }
+    #metro details { margin-top: 8px; } #metro summary { padding: 6px 0; font-size: 13.5px; font-weight: 600; color: var(--accent); cursor: pointer; }
     .map-btn { display: block; text-align: center; padding: 12px; border-radius: 12px; background: var(--accent); color: #fff; font-weight: 700; text-decoration: none; }
   </style>
 <script src="pwa-stats.js" defer></script>
@@ -107,6 +132,7 @@
         </div>
         <p class="meta">인구는 대략치(23~24년 통계)</p>
       </div>
+      <div class="card" id="metro" hidden></div>
       <div class="card" id="clim-card" hidden>
         <h2>🌦️ 월별 날씨 · 우기와 건기</h2>
         <div class="clim-sum" id="clim-sum"></div>
@@ -151,6 +177,7 @@
   <script src="data.js"></script>
   <script src="cities.js"></script>
   <script src="city-extra.js?v=65"></script>
+  <script src="metro.js?v=82"></script>
   <script>
     const $ = (s) => document.querySelector(s);
     const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -185,6 +212,7 @@
       e.preventDefault();
       location.replace(a.href);
     });
+    renderMetro(c.id); // 하노이·호치민만 지하철 노선도
     // 월별 기후: 기온 선 + 강수 막대 + 우기/건기 띠
     const cl = (window.CLIMATE || {})[c.id];
     if (cl) {
