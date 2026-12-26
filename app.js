@@ -383,7 +383,7 @@ $('#dep-tiles').addEventListener('click', (e) => {
 });
 
 /* ───── 베트남 기준금리 ───── */
-// policy.json: GitHub가 매일 베트남 시각 09:00에 SBV 홈페이지에서 읽어 둔 기준금리 (못 읽으면 data.js 값)
+// policy.json: GitHub가 하루 세 번 SBV 홈페이지에서 읽어 둔 기준금리 (못 읽으면 data.js 값)
 async function loadPolicy() {
   try {
     const j = await (await fetch('policy.json?t=' + Math.floor(Date.now() / 600000), { cache: 'no-cache' })).json();
@@ -400,7 +400,10 @@ function renderPolicy() {
     <div class="pol-sub"><span>재할인금리</span><b>${p.discount.toFixed(2)}%</b></div>
     <div class="pol-sub"><span>최근 결정일</span><b>${p.changedAt}</b></div>
     <div class="pol-sub"><span>다음 발표일</span><b>정해진 일정 없음</b></div>`;
-  $('#policy-meta').innerHTML = `SBV는 정기 발표일 없이 수시로 결정해요${p.decision ? ` · 근거 ${esc(p.decision)}` : ''} · 매일 09시(베트남) 자동 확인 · 마지막 확인 ${esc(p.checkedAt)} · <a href="${esc(safeHttps(p.source) || 'https://sbv.gov.vn')}" target="_blank" rel="noopener">SBV 홈페이지</a>`;
+  // 이틀 넘게 새로 확인하지 못했으면 알려줌 (checkedAt은 베트남 시각 'YYYY.MM.DD HH:MM')
+  const checked = Date.parse(String(p.checkedAt).replace(/\./g, '-').replace(' ', 'T') + (String(p.checkedAt).includes(' ') ? ':00+07:00' : 'T00:00:00+07:00'));
+  const late = Date.now() - checked > 48 * 3600e3 ? '<b>⚠️ 확인이 지연되고 있어요. 그 사이 바뀌었을 수 있으니 SBV 홈페이지를 확인해 주세요.</b><br>' : '';
+  $('#policy-meta').innerHTML = `${late}SBV는 정기 발표일 없이 수시로 결정해요${p.decision ? ` · 근거 ${esc(p.decision)}` : ''} · 하루 여러 번 자동 확인 · 마지막 확인 ${esc(p.checkedAt)} · <a href="${esc(safeHttps(p.source) || 'https://sbv.gov.vn')}" target="_blank" rel="noopener">SBV 홈페이지</a>`;
 }
 
 /* ───── 지폐: 실물 사진 + 금액 ───── */

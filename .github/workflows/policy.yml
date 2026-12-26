@@ -1,17 +1,17 @@
-# 베트남 기준금리 수집: 매일 베트남 시각 09:00 (= UTC 02:00)에 SBV 공식 홈페이지에서 읽어 policy.json 갱신
+# 베트남 기준금리 수집: 매일 베트남 시각 09·12·15시 (= UTC 02·05·08시)에 SBV 공식 홈페이지에서 읽어 policy.json 갱신
 # Actions 탭에서 "Run workflow"로 바로 실행할 수도 있어요. (GitHub 사정에 따라 몇 분~수십 분 늦을 수 있어요)
 name: 기준금리 수집
 
 on:
   schedule:
-    - cron: '0 2 * * *'
+    - cron: '17 2,5,8 * * *'   # 정각은 GitHub가 붐벼서 피함
   workflow_dispatch:
 
 permissions:
   contents: write
 
 concurrency:
-  group: news          # 뉴스 수집과 동시에 올리지 않도록 같은 그룹
+  group: policy        # 다시 시도하며 기다리는 동안 뉴스 수집을 막지 않도록 따로 둠 (겹치면 아래 pull --rebase로 해결)
   cancel-in-progress: false
 
 jobs:
@@ -23,7 +23,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: 기준금리 읽기
-        run: python scripts/fetch_policy.py
+        run: python -u scripts/fetch_policy.py
       - name: 바뀐 내용 올리기
         run: |
           git config user.name "news-bot"
