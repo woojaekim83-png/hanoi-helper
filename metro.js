@@ -20,6 +20,53 @@
   const HC2 = run([['벤탄', 'Bến Thành'], ['따오단', 'Tao Đàn'], ['전쭈', 'Dân Chủ'], ['호아흥', 'Hòa Hưng'], ['레티리엥', 'Lê Thị Riêng'], ['팜반하이', 'Phạm Văn Hai'],
     ['바이히엔', 'Bảy Hiền'], ['응우옌홍다오', 'Nguyễn Hồng Đào'], ['바꾸에오', 'Bà Quẹo'], ['팜반박', 'Phạm Văn Bạch'], ['떤빈', 'Tân Bình']], [168, 330], [-9, -22]);
 
+  // 주요 지명: [이름, 가장 가까운 운행 중인 역(null이면 근처에 역 없음), 역까지 직선거리 km, 노선도 위 표지 위치 [x, y, 표지 글자] ]
+  // 거리는 OpenStreetMap의 역·건물 좌표로 계산(2026년 12월). 앞쪽 8곳은 바로 보이고 나머지는 '더 보기' 안에 들어가요
+  // 새 노선이 개통하면 가까운 역이 바뀌는 곳(호안끼엠·서호·공항 등)을 고쳐 주세요
+  const PLACES = {
+    hanoi: [
+      ['미딩 (한인타운)', '레득토', 0.8, [44, 208, '미딩']],
+      ['랜드마크72', '국립대', 2.1, [82, 262, '랜드마크72']],
+      ['호안끼엠 · 구시가지', '깟린', 2.5, [266, 232, '호안끼엠']],
+      ['서호 (떠이호)', '깟린', 3.1, [204, 166, '서호']],
+      ['노이바이 공항', null],
+      ['롯데센터', '꺼우저이', 1.0],
+      ['호치민 묘 · 바딘광장', '깟린', 1.0, [250, 205, '호치민 묘']],
+      ['쭝화 (한인 밀집지)', '랑', 1.3, [112, 312, '쭝화']],
+      ['스타레이크 · 한국대사관', '쭈아하', 3.6, [148, 134, '스타레이크']],
+      ['롯데몰 웨스트레이크', '쭈아하', 4.9],
+      ['미딩 경기장', '레득토', 2.0],
+      ['미딩 버스터미널', '국립대', 1.1],
+      ['인도차이나 플라자', '국립대', 0.1],
+      ['민속학 박물관', '쭈아하', 0.7],
+      ['문묘 (반미에우)', '깟린', 0.7],
+      ['하노이역 (기차역)', '깟린', 1.4],
+      ['로얄시티', '트엉딘', 0.4, [222, 327, '로얄시티']],
+      ['이온몰 하동', '하동', 3.3],
+      ['타임시티', '라타인', 5.3],
+      ['이온몰 롱비엔', '깟린', 7.4],
+    ],
+    hcmc: [
+      ['벤탄시장', '벤탄', 0.2, [118, 350, '벤탄시장']],
+      ['응우옌후에 거리', '오페라하우스', 0.2, [300, 296, '응우옌후에 거리']],
+      ['랜드마크81', '떤깡', 0.3, [306, 252, '랜드마크81']],
+      ['떤선녓 공항', '벤탄', 5.6, [150, 152, '✈️ 떤선녓 공항']],
+      ['푸미흥 (한인타운)', '벤탄', 4.5, [222, 428, '푸미흥(7군)']],
+      ['타오디엔 (외국인 거주지)', '타오디엔', 0.1],
+      ['노트르담 성당 · 중앙우체국', '오페라하우스', 0.6],
+      ['부이비엔 여행자거리', '벤탄', 0.5],
+      ['통일궁', '벤탄', 0.7],
+      ['전쟁박물관', '벤탄', 1.0],
+      ['비텍스코 타워', '오페라하우스', 0.5],
+      ['동물원 · 식물원', '바선', 0.7],
+      ['빈컴 메가몰 타오디엔', '안푸', 0.2],
+      ['쩌런 (차이나타운)', '벤탄', 5.4, [84, 392, '쩌런']],
+      ['롯데마트 7군', '벤탄', 3.3],
+      ['수오이띠엔 테마파크', '국립대', 0.1, [196, 64, '수오이띠엔 파크']],
+      ['미엔동 신버스터미널', '수오이띠엔', 0.2, [212, 28, '미엔동 버스터미널']],
+    ],
+  };
+
   const METRO = {
     hanoi: {
       h: 500, river: 'M60,-10 Q130,70 215,95 T328,225 T330,510',
@@ -61,6 +108,24 @@
       const [x, y, a] = s === HN3[7] ? [s.x - 8, s.y + 11, 'end'] : l.side === 'L' ? [s.x - 9, s.y + 1, 'end'] : l.side === 'R' ? [s.x + 8, s.y - 1, 'start'] : [s.x, s.y - 11, 'middle'];
       return `<text x="${x}" y="${y}" text-anchor="${a}"${l.open ? ' class="on"' : ''}>${s.ko}</text>`;
     };
+    // 주요 지명: 노란 표지 + 가장 가까운 역까지 점선
+    const opens = m.lines.map((l, i) => [l, i]).filter(([l]) => l.open);
+    const places = PLACES[id].map(([name, ko, km, pin], i) => {
+      const hit = opens.find(([l]) => l.st.some((s) => s.ko === ko));
+      return { name, ko, km, pin, i, line: hit && hit[0], li: hit ? hit[1] : -1, st: hit && hit[0].st.find((s) => s.ko === ko) };
+    });
+    const pinned = places.filter((p) => p.pin);
+    const textW = (t) => [...t].reduce((w, ch) => w + (/[가-힣]/.test(ch) ? 10.3 : ch === '\uFE0F' ? 0 : /[ ()]/.test(ch) ? 3.6 : ch > '\u2000' ? 13 : 6.4), 0) + 10;
+    const links = pinned.map((p) => `<path class="pl-link" data-p="${p.i}" data-on="${p.li}" d="M${p.pin[0]},${p.pin[1]}L${p.st.x},${p.st.y}"/>`).join('');
+    const pins = pinned.map((p) => {
+      const [x, y, t] = p.pin, w = textW(t);
+      return `<g class="pl" data-p="${p.i}" data-on="${p.li}"><rect x="${x - w / 2}" y="${y - 8.5}" width="${w}" height="17" rx="4"/><text x="${x}" y="${y + 3.8}" text-anchor="middle">${t}</text></g>`;
+    }).join('');
+    // 직선 1km 이내면 걷는 시간(돌아가는 길을 감안해 1km당 약 17분), 그보다 멀면 거리
+    const far = (p) => p.km <= 1 ? `걸어서 ${Math.max(1, Math.round(p.km * 17))}분` : `역에서 ${p.km}km`;
+    const placeRow = (p) => `<li><button type="button" data-p="${p.i}" aria-pressed="false"><b>${p.name}</b>${p.st
+      ? `<span class="ps"><i style="background:${p.line.c}">${p.line.no}</i>${p.ko}역</span><em class="${p.km <= 1 ? 'on' : ''}">${far(p)}</em>`
+      : '<span class="ps">지하철 없음</span><em>택시·버스</em>'}</button></li>`;
     // 공사 중인 노선을 먼저 깔고, 운행 중인 노선을 그 위에
     const order = m.lines.map((l, i) => [l, i]).sort((a, b) => !!a[0].open - !!b[0].open);
     const seen = new Set();
@@ -77,23 +142,33 @@
     const stations = m.lines.filter((l) => l.open).map((l) => `<details><summary>${l.no}호선 역 ${l.st.length}곳 지도에서 찾기</summary><div class="chips">${
       l.st.map((s) => `<a href="${map('Ga ' + s.vi + ' metro ' + (id === 'hanoi' ? 'Hà Nội' : 'TP. Hồ Chí Minh'))}" target="_blank" rel="noopener">${s.ko}</a>`).join('')}</div></details>`).join('');
     card.innerHTML = `<h2>🚇 지하철 노선도</h2>
-      <div class="m-key"><span><i></i>지금 운행 중</span><span><i class="p"></i>공사 중</span></div>
-      <svg class="m-map" viewBox="0 0 360 ${m.h}" role="img" aria-label="지하철 노선도: 실선은 운행 중, 점선은 공사 중"><path class="river" d="${m.river}"/>${svg}
-        ${m.marks.map(([t, x, y, a]) => `<text x="${x}" y="${y}" text-anchor="${a}">${t}</text>`).join('')}</svg>
-      <p class="meta">노선을 누르면 그 노선만 진하게 보여요</p>
+      <div class="m-key"><span><i></i>지금 운행 중</span><span><i class="p"></i>공사 중</span><span><i class="s"></i>주요 지명</span></div>
+      <svg class="m-map" viewBox="0 0 360 ${m.h}" role="img" aria-label="지하철 노선도: 실선은 운행 중, 점선은 공사 중"><path class="river" d="${m.river}"/>${id === 'hanoi' ? '<ellipse class="lake" cx="204" cy="166" rx="25" ry="17"/>' : ''}${links}${svg}
+        ${m.marks.map(([t, x, y, a]) => `<text x="${x}" y="${y}" text-anchor="${a}">${t}</text>`).join('')}${pins}</svg>
+      <p class="meta">노선이나 지명을 누르면 그것만 진하게 보여요</p>
+      <h3>📍 여기는 어느 역 근처?</h3><ul class="p-list">${places.slice(0, 8).map(placeRow).join('')}</ul>
+      <details class="p-more"><summary>다른 지명 ${places.length - 8}곳 더 보기</summary><ul class="p-list">${places.slice(8).map(placeRow).join('')}</ul></details>
+      <p class="meta">지금 운행 중인 역 가운데 가장 가까운 곳이에요. 거리는 직선 기준이고 걷는 시간은 어림값이에요.</p>
       <h3>지금 탈 수 있어요</h3><ul class="m-list">${all.filter(([l]) => l.open).map(row).join('')}</ul><p class="meta">${m.info}</p>${stations}
       <h3>지어지고 있어요</h3><ul class="m-list">${all.filter(([l]) => !l.open).map(row).join('')}</ul>
       <p class="meta">${m.note} 개통 시기는 바뀔 수 있어요. 위치는 단순화한 그림이에요. (2026년 12월 기준)</p>`;
     card.hidden = false;
-    let picked = null;
+    let picked = null; // 'l0' = 노선, 'p3' = 지명
+    const svgEl = card.querySelector('.m-map');
     card.addEventListener('click', (e) => {
-      const t = e.target.closest('[data-l]');
+      const t = e.target.closest('[data-l], [data-p]');
       if (!t) return;
-      picked = picked === t.dataset.l ? null : t.dataset.l;
-      card.querySelector('.m-map').classList.toggle('pick', picked !== null);
-      card.querySelectorAll('.ml').forEach((g) => g.classList.toggle('sel', g.dataset.l === picked));
-      card.querySelectorAll('.m-list button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.l === picked));
-      if (t.tagName === 'BUTTON' && picked !== null) card.querySelector('.m-map').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      const key = t.dataset.p !== undefined ? 'p' + t.dataset.p : 'l' + t.dataset.l;
+      picked = picked === key ? null : key;
+      const place = picked && picked[0] === 'p' ? places[+picked.slice(1)] : null;
+      const line = place ? String(place.li) : picked && picked.slice(1);
+      svgEl.classList.toggle('pick', picked !== null && !(place && !place.st)); // 근처에 역이 없는 곳은 노선도를 흐리게 하지 않음
+      card.querySelectorAll('.ml').forEach((g) => g.classList.toggle('sel', g.dataset.l === line));
+      card.querySelectorAll('.pl, .pl-link').forEach((g) => g.classList.toggle('sel', place ? +g.dataset.p === place.i : g.dataset.on === line));
+      svgEl.querySelectorAll('.here').forEach((n) => n.remove());
+      if (place && place.st) svgEl.querySelector(`.ml[data-l="${place.li}"]`).insertAdjacentHTML('beforeend', `<circle class="here" cx="${place.st.x}" cy="${place.st.y}" r="9"/>`);
+      card.querySelectorAll('.m-list button, .p-list button').forEach((b) => b.setAttribute('aria-pressed', (b.dataset.p !== undefined ? 'p' + b.dataset.p : 'l' + b.dataset.l) === picked));
+      if (t.tagName === 'BUTTON' && picked !== null && !(place && !place.st)) svgEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     });
     if (location.hash === '#metro') requestAnimationFrame(() => card.scrollIntoView({ block: 'start' }));
   };
