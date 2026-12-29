@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-// 🎄 휴일 효과: 휴일마다 맨 위 배경에 특색 있는 그림이 움직여요
+// 🎄 휴일 효과: 휴일이 있는 달 내내 맨 위 배경에 특색 있는 그림이 움직여요
 // 지역 그림(hero-scene)·비(rain)는 그대로 두고 그 위에 한 겹만 더 얹어요
 // 미리보기: 주소 끝에 ?fx=xmas (아래 FX 이름) — 비와 함께 보려면 ?fx=xmas&rain=2
 // 날짜: 양력 휴일은 해마다 자동, 음력 휴일(설·흥왕·추석)은 data.js의 HOLIDAYS를 따라가요
@@ -11,13 +11,23 @@
   const LABEL = { xmas: '🎄 메리 크리스마스', newyear: '🎆 새해 복 많이 받으세요', tet: '🧧 설(뗏) 연휴', hung: '🥁 흥왕 기념일', unity: '🕊️ 통일의 날',
     labor: '🎈 노동절', kids: '🪁 아동절', national: '🇻🇳 독립기념일', moon: '🏮 중추절', women: '🌹 여성의 날', teacher: '💐 스승의 날' };
 
-  function theme() {
-    const force = new URLSearchParams(location.search).get('fx');
-    if (force != null) return LABEL[force] ? force : '';
-    const t = new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Ho_Chi_Minh' });
-    const h = (window.HOLIDAYS?.days || []).find((x) => LUNAR[x.short] && x.d <= t && (x.to || x.d) >= t);
-    return h ? LUNAR[h.short] : FIXED[t.slice(5)] || '';
+  const today = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Ho_Chi_Minh' });
+  const lunar = () => (window.HOLIDAYS?.days || []).filter((x) => LUNAR[x.short]).map((x) => [x.d, x.to || x.d, LUNAR[x.short]]);
+  // 바로 그날의 휴일 (오늘 탭의 인사말은 휴일 당일에만)
+  const onDay = (t) => lunar().find(([d, to]) => d <= t && to >= t)?.[2] || FIXED[t.slice(5)] || '';
+  // 배경 효과는 휴일이 있는 달 내내. 한 달에 휴일이 둘이면(4월·9월 등) 오늘과 더 가까운 쪽
+  function monthly(t) {
+    const hit = onDay(t);
+    if (hit) return hit;
+    const m = t.slice(0, 7), day = (d) => Date.parse(d + 'T00:00Z') / 86400000;
+    const list = Object.entries(FIXED).filter(([d]) => d !== '12-31' && d.slice(0, 2) === m.slice(5)) // 12월은 크리스마스, 새해 효과는 31일부터
+      .map(([d, k]) => [t.slice(0, 5) + d, t.slice(0, 5) + d, k])
+      .concat(lunar().filter(([d, to]) => d.slice(0, 7) <= m && to.slice(0, 7) >= m));
+    const gap = ([d, to]) => Math.max(day(d) - day(t), day(t) - day(to));
+    return list.sort((x, y) => gap(x) - gap(y))[0]?.[2] || '';
   }
+  const forced = () => { const f = new URLSearchParams(location.search).get('fx'); return f == null ? null : LABEL[f] ? f : ''; };
+  const theme = () => forced() ?? monthly(today());
 
   const R = (a, b) => a + Math.random() * (b - a);
   const many = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
@@ -89,7 +99,7 @@
     box.hidden = !t;
     box.innerHTML = t ? FX[t](south) : '';
   };
-  window.holidayLabel = () => LABEL[theme()] || '';
+  window.holidayLabel = () => LABEL[forced() ?? onDay(today())] || '';
   holidayFx();
   document.addEventListener('visibilitychange', () => { if (!document.hidden) holidayFx(); }); // 켜 둔 채 날짜가 바뀐 경우
 })();
