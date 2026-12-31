@@ -1,39 +1,39 @@
 {
  "fuel": {
   "source": "Petrolimex 1지역 소매가",
-  "effectiveAt": "2026-12-31 15:00",
+  "effectiveAt": "2027-01-01 00:00",
   "items": [
    {
     "code": "0201007",
     "icon": "⛽",
     "name": "휘발유 RON95-V",
-    "value": 21200,
-    "change": 270
+    "value": 23090,
+    "change": 1890
    },
    {
     "code": "0201005",
     "icon": "⛽",
     "name": "휘발유 E10 RON95",
-    "value": 18900,
-    "change": 270
+    "value": 20790,
+    "change": 1890
    },
    {
     "code": "0201004",
     "icon": "⛽",
     "name": "휘발유 E5 RON92",
-    "value": 18140,
-    "change": 240
+    "value": 19950,
+    "change": 1810
    },
    {
     "code": "0601002",
     "icon": "🛢️",
     "name": "경유 DO 0.05S",
-    "value": 21510,
-    "change": -840
+    "value": 23660,
+    "change": 2150
    }
   ]
  },
- "updatedAt": "01.01 03:32",
+ "updatedAt": "01.01 04:02",
  "rates": {
   "source": "우리은행 매매기준율",
   "noticedAt": "2027.01.01 00:58",
